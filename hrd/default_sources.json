@@ -1,0 +1,482 @@
+{
+ "feeds": [
+  {
+   "name": "Хабр · Управление персоналом",
+   "url": "https://habr.com/ru/rss/hub/hr_management/all/?fl=ru",
+   "region": "ru",
+   "hint": "corporate"
+  },
+  {
+   "name": "Хабр · Карьера",
+   "url": "https://habr.com/ru/rss/hub/career/all/?fl=ru",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "Клерк",
+   "url": "https://www.klerk.ru/export/news.rss",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "КонсультантПлюс",
+   "url": "https://www.consultant.ru/rss/hotdocs.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "Российская газета",
+   "url": "https://rg.ru/xml/index.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "Парламентская газета",
+   "url": "https://www.pnp.ru/rss/index.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "Коммерсантъ",
+   "url": "https://www.kommersant.ru/RSS/news.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "ТАСС",
+   "url": "https://tass.ru/rss/v2.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "РБК",
+   "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "vc.ru",
+   "url": "https://vc.ru/rss/all",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "BUH.RU",
+   "url": "https://buh.ru/rss/?chanel=news",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "Audit-it.ru",
+   "url": "https://www.audit-it.ru/rss/news_all.xml",
+   "region": "ru",
+   "general": true
+  },
+  {
+   "name": "HR Dive",
+   "url": "https://www.hrdive.com/feeds/news/",
+   "region": "world"
+  },
+  {
+   "name": "Personnel Today",
+   "url": "https://www.personneltoday.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "HR Morning",
+   "url": "https://www.hrmorning.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "Josh Bersin",
+   "url": "https://joshbersin.com/feed/",
+   "region": "world",
+   "hint": "hrtech"
+  },
+  {
+   "name": "ERE",
+   "url": "https://www.ere.net/feed/",
+   "region": "world",
+   "hint": "recruiting"
+  },
+  {
+   "name": "HR Grapevine",
+   "url": "https://www.hrgrapevine.com/rss",
+   "region": "world"
+  },
+  {
+   "name": "HRD America",
+   "url": "https://www.hcamag.com/us/rss",
+   "region": "world"
+  },
+  {
+   "name": "Canadian HR Reporter",
+   "url": "https://www.hrreporter.com/rss",
+   "region": "world"
+  },
+  {
+   "name": "TLNT",
+   "url": "https://www.tlnt.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "HR Tech Feed",
+   "url": "https://www.hrtechfeed.com/feed/",
+   "region": "world",
+   "hint": "hrtech"
+  },
+  {
+   "name": "Harvard Business Review",
+   "url": "https://feeds.hbr.org/harvardbusiness",
+   "region": "world",
+   "general": true
+  },
+  {
+   "name": "HR Katha",
+   "url": "https://www.hrkatha.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "Employee Benefits UK",
+   "url": "https://www.employeebenefits.co.uk/feed/",
+   "region": "world",
+   "hint": "cnb"
+  },
+  {
+   "name": "HRD Connect",
+   "url": "https://www.hrdconnect.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "AIHR",
+   "url": "https://www.aihr.com/feed/",
+   "region": "world"
+  },
+  {
+   "name": "HRZone",
+   "url": "https://www.hrzone.com/rss.xml",
+   "region": "world"
+  },
+  {
+   "name": "The HR Director",
+   "url": "https://www.thehrdirector.com/feed/",
+   "region": "world"
+  }
+ ],
+ "bing": {
+  "labor_law": {
+   "ru": [
+    "изменения трудового кодекса",
+    "Роструд разъяснил работодателям",
+    "Минтруд законопроект работодатели",
+    "Верховный суд трудовой спор",
+    "МРОТ работодатели",
+    "закон о платформенной занятости",
+    "как работодателю подготовиться к изменениям ТК",
+    "трудовой спор разбор кейса"
+   ],
+   "en": [
+    "\"employment law\" employers",
+    "\"labor law\" update employers",
+    "\"Employment Rights Bill\"",
+    "NLRB ruling employers",
+    "\"non-compete\" ban employees",
+    "employers \"what to do\" new employment law"
+   ]
+  },
+  "cnb": {
+   "ru": [
+    "система вознаграждения сотрудников",
+    "компенсации и льготы сотрудникам",
+    "индексация зарплат в компаниях",
+    "ДМС для сотрудников",
+    "грейдирование персонала кейс",
+    "премирование сотрудников практика",
+    "как компания пересмотрела систему мотивации",
+    "кейс внедрения грейдов"
+   ],
+   "en": [
+    "\"total rewards\" strategy",
+    "\"pay transparency\" employers",
+    "\"compensation strategy\"",
+    "\"employee benefits\" trends",
+    "\"pay equity\" employers",
+    "compensation \"case study\""
+   ]
+  },
+  "recruiting": {
+   "ru": [
+    "подбор персонала кейс",
+    "найм сотрудников практика компании",
+    "рынок труда hh.ru",
+    "онбординг сотрудников опыт",
+    "бренд работодателя кейс",
+    "дефицит кадров компании",
+    "как компания закрывает вакансии опыт",
+    "кейс массового подбора"
+   ],
+   "en": [
+    "\"talent acquisition\" strategy",
+    "recruiting \"best practices\"",
+    "\"skills-based hiring\"",
+    "\"candidate experience\"",
+    "\"hiring\" employers survey",
+    "recruiting \"case study\""
+   ]
+  },
+  "hr_admin": {
+   "ru": [
+    "кадровое делопроизводство",
+    "КЭДО кадровый электронный документооборот",
+    "кадровый учет изменения работодателям",
+    "электронная трудовая книжка",
+    "воинский учет в организациях",
+    "кадровые документы проверка",
+    "переход на КЭДО опыт компании",
+    "ошибки кадровика как избежать"
+   ],
+   "en": [
+    "\"HR compliance\" employers",
+    "\"I-9\" employers",
+    "\"right to work checks\"",
+    "\"HR administration\"",
+    "\"recordkeeping\" employers",
+    "HR compliance checklist employers"
+   ]
+  },
+  "hrtech": {
+   "ru": [
+    "HR tech",
+    "искусственный интеллект в HR",
+    "автоматизация HR процессов",
+    "HRM система внедрение кейс",
+    "HR аналитика компании",
+    "ИИ подбор персонала",
+    "внедрение HR платформы кейс",
+    "как компания автоматизировала HR"
+   ],
+   "en": [
+    "\"HR technology\"",
+    "\"AI in HR\"",
+    "\"HR tech\" funding",
+    "\"people analytics\"",
+    "\"agentic AI\" HR",
+    "\"HR tech\" implementation lessons"
+   ]
+  },
+  "social": {
+   "ru": [
+    "социальная политика компании сотрудники",
+    "корпоративные социальные программы",
+    "благополучие сотрудников wellbeing",
+    "поддержка сотрудников с детьми работодатель",
+    "корпоративная пенсионная программа",
+    "забота о здоровье сотрудников",
+    "программа благополучия сотрудников кейс",
+    "корпоративная программа поддержки семей опыт"
+   ],
+   "en": [
+    "\"employee wellbeing\"",
+    "\"mental health\" workplace",
+    "\"parental leave\" policy employers",
+    "caregivers employers support",
+    "\"workplace inclusion\"",
+    "employee wellbeing program \"case study\""
+   ]
+  },
+  "corporate": {
+   "ru": [
+    "корпоративная культура кейс",
+    "вовлеченность сотрудников исследование",
+    "гибридный формат работы компании",
+    "удержание сотрудников практика",
+    "корпоративный университет",
+    "оценка персонала 360 опыт",
+    "как компания повысила вовлеченность кейс",
+    "корпоративная культура опыт компании"
+   ],
+   "en": [
+    "\"corporate culture\"",
+    "\"return to office\" policy",
+    "\"employee engagement\"",
+    "\"four-day week\" trial",
+    "\"performance management\"",
+    "company culture \"how we\""
+   ]
+  }
+ },
+ "telegram": [
+  {
+   "handle": "mintrudrf",
+   "name": "TG · Минтруд России",
+   "group": "Telegram · законодательство и кадры",
+   "topic": "labor_law"
+  },
+  {
+   "handle": "kadrovoedelojournal",
+   "name": "TG · Зайдите в кадры!",
+   "group": "Telegram · законодательство и кадры",
+   "topic": "hr_admin"
+  },
+  {
+   "handle": "kadroviku",
+   "name": "TG · Кадровику",
+   "group": "Telegram · законодательство и кадры",
+   "topic": "hr_admin"
+  },
+  {
+   "handle": "kadrpraktik",
+   "name": "TG · СКОРАЯ КАДРОВАЯ ПОМОЩЬ",
+   "group": "Telegram · законодательство и кадры",
+   "topic": "labor_law"
+  },
+  {
+   "handle": "Protrud",
+   "name": "TG · ProТруд и не только",
+   "group": "Telegram · законодательство и кадры",
+   "topic": "labor_law"
+  },
+  {
+   "handle": "Globaltotalrewards",
+   "name": "TG · О мотивации глобально",
+   "group": "Telegram · C&B и аналитика",
+   "topic": "cnb"
+  },
+  {
+   "handle": "hranalitycs",
+   "name": "TG · HR-аналитика",
+   "group": "Telegram · C&B и аналитика",
+   "topic": null
+  },
+  {
+   "handle": "HRnumbers",
+   "name": "TG · HRnumbers",
+   "group": "Telegram · C&B и аналитика",
+   "topic": null
+  },
+  {
+   "handle": "huntflow",
+   "name": "TG · Хантфлоу",
+   "group": "Telegram · подбор и найм",
+   "topic": "recruiting"
+  },
+  {
+   "handle": "habr_career",
+   "name": "TG · Хабр Карьера",
+   "group": "Telegram · подбор и найм",
+   "topic": "recruiting"
+  },
+  {
+   "handle": "docrecruiting",
+   "name": "TG · Доказательный рекрутинг",
+   "group": "Telegram · подбор и найм",
+   "topic": "recruiting"
+  },
+  {
+   "handle": "hrsorokin",
+   "name": "TG · HR Сорокин",
+   "group": "Telegram · подбор и найм",
+   "topic": null
+  },
+  {
+   "handle": "HRTechRU",
+   "name": "TG · HRTech | Технологии для управления персоналом",
+   "group": "Telegram · HR Tech",
+   "topic": "hrtech"
+  },
+  {
+   "handle": "digit_HR",
+   "name": "TG · Диджитал в HR",
+   "group": "Telegram · HR Tech",
+   "topic": "hrtech"
+  },
+  {
+   "handle": "hrtechnology",
+   "name": "TG · Поток",
+   "group": "Telegram · HR Tech",
+   "topic": "hrtech"
+  },
+  {
+   "handle": "hrlogia",
+   "name": "TG · ЭЙР (бывш. Эйчарлогия)",
+   "group": "Telegram · HR-практики и культура",
+   "topic": "corporate"
+  },
+  {
+   "handle": "hrwisdom",
+   "name": "TG · HR-мудрость",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "HR_portal",
+   "name": "TG · HR трансформация",
+   "group": "Telegram · HR-практики и культура",
+   "topic": "corporate"
+  },
+  {
+   "handle": "HRchronicles",
+   "name": "TG · HR хроники",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "newhr",
+   "name": "TG · NEWHR — решаем задачи бизнеса с помощью найма",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "pulsehr",
+   "name": "TG · Пульс | PRO. Людей",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "neohr",
+   "name": "TG · Neo HR",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "smolnikovasn",
+   "name": "TG · Смольникова Светлана",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  },
+  {
+   "handle": "corpculturehr",
+   "name": "TG · Корпоративная культура&HR",
+   "group": "Telegram · HR-практики и культура",
+   "topic": "corporate"
+  },
+  {
+   "handle": "education4hr",
+   "name": "TG · Education4HR",
+   "group": "Telegram · HR-практики и культура",
+   "topic": "corporate"
+  },
+  {
+   "handle": "rus_hr",
+   "name": "TG · Русский HR",
+   "group": "Telegram · HR-практики и культура",
+   "topic": null
+  }
+ ],
+ "telegram_profile": {
+  "name": "Telegram — HR-каналы (Россия)",
+  "description": "26 публичных Telegram-каналов: Минтруд, «Кадровое дело», кадровики-практики, HR-аналитика, найм, HR tech, корпоративная культура.",
+  "min_relevance": 30,
+  "max_age_days": 60,
+  "max_per_source": 100,
+  "schedule": "12h",
+  "exclude_words": [
+   "erid",
+   "#реклама",
+   "на правах рекламы",
+   "розыгрыш",
+   "промокод",
+   "скидк"
+  ]
+ }
+}

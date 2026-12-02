@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR-дайджест</title>
+<meta name="description" content="Трудовое законодательство, C&B, подбор и найм, кадровое делопроизводство, HR tech, социальная и корпоративная политика — практики и новости из России и мира">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0c1015;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --border: #e2e8f0;
+    --primary: #45A19F;          /* VEB turquoise */
+    --primary-ink: #ffffff;
+    --primary-soft: #e6f4f3;
+    --graphite: #323E48;
+    --shadow: 0 4px 6px -1px rgba(15,23,42,.08), 0 2px 4px -2px rgba(15,23,42,.06);
+    --shadow-lg: 0 12px 24px -6px rgba(15,23,42,.14), 0 4px 8px -4px rgba(15,23,42,.08);
+    --radius: 12px;
+    --overlay: rgba(15,23,42,.55);
+
+    --c-labor_law: #3B82F6;  --c-labor_law-soft: #dbeafe;
+    --c-cnb: #92C143;        --c-cnb-soft: #ecf6dc;
+    --c-recruiting: #F29957; --c-recruiting-soft: #fdeadc;
+    --c-hr_admin: #64748b;   --c-hr_admin-soft: #e2e8f0;
+    --c-hrtech: #8B5CF6;     --c-hrtech-soft: #ede9fe;
+    --c-social: #EC4899;     --c-social-soft: #fce7f3;
+    --c-corporate: #45A19F;  --c-corporate-soft: #d5eeed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1016; --surface: #111a24; --surface-2: #1a2633; --text: #eef2f6;
+      --text-2: #b6c2cf; --text-3: #8a99a8; --border: #243243; --primary: #5cc0bd;
+      --primary-ink: #06201f; --primary-soft: #133433; --overlay: rgba(0,0,0,.65);
+      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 16px 32px rgba(0,0,0,.5);
+      --c-labor_law-soft: #172a4a; --c-cnb-soft: #22311a; --c-recruiting-soft: #3a2616;
+      --c-hr_admin-soft: #233041; --c-hrtech-soft: #2a1f4a; --c-social-soft: #3d1830;
+      --c-corporate-soft: #133433;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1016; --surface: #111a24; --surface-2: #1a2633; --text: #eef2f6;
+    --text-2: #b6c2cf; --text-3: #8a99a8; --border: #243243; --primary: #5cc0bd;
+    --primary-ink: #06201f; --primary-soft: #133433; --overlay: rgba(0,0,0,.65);
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 16px 32px rgba(0,0,0,.5);
+    --c-labor_law-soft: #172a4a; --c-cnb-soft: #22311a; --c-recruiting-soft: #3a2616;
+    --c-hr_admin-soft: #233041; --c-hrtech-soft: #2a1f4a; --c-social-soft: #3d1830;
+    --c-corporate-soft: #133433;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 Manrope, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 20; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+  .brand p { margin: 0; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); display: grid; place-items: center; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+
+  .mainnav { display: flex; gap: 4px; margin-left: 12px; }
+  .mainnav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; color: var(--text-2); font-weight: 600; text-decoration: none; font-size: 14px; }
+  .mainnav a:hover { background: var(--surface-2); }
+  .mainnav a.active { background: var(--primary-soft); color: var(--primary); }
+  .export-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; font-size: 13px; color: var(--text); text-decoration: none; }
+  .export-btn:hover { background: var(--surface-2); }
+  .lang-seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 2px; gap: 2px; }
+  .lang-seg button { border: 0; background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text-2); }
+  .lang-seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  .tr-note { flex-basis: 100%; font-size: 12px; color: var(--text-3); }
+  .m-mod { margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+  .m-mod b { margin-right: 4px; }
+  .m-mod select { height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); padding: 0 8px; }
+  .m-mod .btn { height: 34px; font-size: 13px; padding: 0 12px; }
+  .m-mod .note { flex-basis: 100%; color: var(--text-3); font-size: 12px; }
+  .sum-edit { flex-basis: 100%; }
+  .sum-edit summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 4px 0; }
+  .sum-edit textarea { width: 100%; margin-top: 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); padding: 8px 10px; font: inherit; font-size: 14px; line-height: 1.5; resize: vertical; }
+  .sum-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+
+  /* Layout */
+  .layout { display: flex; align-items: flex-start; min-height: calc(100vh - 64px); }
+  aside.filters {
+    width: 288px; flex: none; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto;
+    background: var(--surface); border-right: 1px solid var(--border); padding: 20px;
+  }
+  main { flex: 1; min-width: 0; padding: 24px 32px 48px; }
+
+  .f-group { margin-bottom: 22px; }
+  .f-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin: 0 0 10px; }
+  .search { position: relative; }
+  .search input {
+    width: 100%; height: 40px; padding: 0 12px 0 36px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); outline: none;
+  }
+  .search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .search svg { position: absolute; left: 11px; top: 11px; color: var(--text-3); }
+  .opt {
+    display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: 8px;
+    cursor: pointer; font-size: 14px; user-select: none;
+  }
+  .opt:hover { background: var(--surface-2); }
+  .opt input { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; flex: none; }
+  .opt .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .opt .lbl { flex: 1; }
+  .opt .cnt { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button { border: 0; background: transparent; padding: 6px 4px; border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--text-2); }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+  select.sel { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); padding: 0 10px; }
+  .reset { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; }
+  .reset:hover { background: var(--surface-2); }
+
+  /* Chips row */
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; scrollbar-width: thin; }
+  .chip {
+    flex: none; border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-2);
+  }
+  .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .results-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .results-bar h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .results-bar span { color: var(--text-3); font-size: 13px; }
+
+  /* Grid & cards */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    border: 1px solid var(--border); cursor: pointer; display: flex; flex-direction: column;
+    transition: box-shadow .2s, transform .2s; text-align: left; padding: 0; width: 100%;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .thumb { height: 112px; position: relative; display: flex; align-items: flex-end; padding: 12px 14px; color: #fff; overflow: hidden; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.45)); }
+  .thumb .t-cat { position: relative; z-index: 1; font-weight: 700; font-size: 13px; letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .thumb .t-kind { position: absolute; z-index: 1; top: 10px; right: 10px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0c1015; }
+  .thumb .t-geo { position: absolute; z-index: 1; top: 10px; left: 12px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(12,16,21,.55); color: #fff; }
+  .c-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge { display: inline-block; padding: 3px 8px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
+  .badge.round { border-radius: 999px; }
+  .c-title { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .c-desc { font-size: 14px; color: var(--text-2); margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .c-meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--border); }
+  .c-meta .more { color: var(--primary); font-weight: 700; }
+
+  .empty { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 24px; text-align: center; color: var(--text-2); }
+  .empty h3 { margin: 0 0 6px; color: var(--text); }
+
+  /* Pagination */
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+  .pages { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pages button { min-width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 600; padding: 0 10px; }
+  .pages button[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .pages button:disabled { opacity: .45; cursor: default; }
+
+  /* Modal */
+  .overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .overlay.open { display: flex; animation: fade .18s ease-out; }
+  .modal {
+    background: var(--surface); width: 100%; max-width: 640px; max-height: calc(100vh - 32px); overflow-y: auto;
+    border-radius: 16px; box-shadow: var(--shadow-lg); animation: up .22s ease-out; position: relative;
+  }
+  .m-bar { height: 6px; }
+  .m-body { padding: 24px 28px 28px; }
+  .m-close { position: absolute; top: 16px; right: 16px; }
+  .m-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 40px 14px 0; }
+  .modal h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+  .m-date { font-size: 13px; color: var(--text-3); margin-bottom: 16px; }
+  .m-text { font-size: 16px; line-height: 1.65; color: var(--text); margin: 0 0 22px; }
+  .m-source { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .m-source .src-line { font-size: 14px; color: var(--text-2); }
+  .m-source .src-line a { color: var(--primary); font-weight: 700; text-decoration: none; word-break: break-word; }
+  .m-source .src-line a:hover { text-decoration: underline; }
+  .m-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .btn:hover { filter: brightness(.97); }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes up { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+  /* Mobile */
+  .filters-toggle { display: none; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) {
+    .top-inner { padding: 0 16px; }
+    .top-meta .pill { display: none; }
+    .brand-icon { display: none; }
+    .brand h1 { white-space: nowrap; }
+    aside.filters {
+      position: fixed; z-index: 40; left: 0; top: 0; height: 100vh; width: min(320px, 88vw);
+      transform: translateX(-100%); transition: transform .22s ease-out; box-shadow: var(--shadow-lg);
+    }
+    aside.filters.open { transform: none; }
+    .filters-toggle { display: inline-flex; }
+    main { padding: 16px; }
+    .brand p { display: none; }
+    .mainnav a span { display: none; }
+    .mainnav { margin-left: 4px; gap: 2px; flex: none; }
+    .mainnav a { padding: 6px 7px; }
+    .brand .brand-title { flex: none; }
+    .export-btn span { display: none; }
+    .m-body { padding: 20px 18px 22px; }
+    .modal h2 { font-size: 19px; }
+  }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: var(--overlay); display: none; }
+  .scrim.open { display: block; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <button class="icon-btn filters-toggle" id="filtersToggle" aria-label="Открыть фильтры">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      </button>
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="brand-title" style="min-width:0">
+        <h1>HR-дайджест</h1>
+        <p>Трудовое право, C&amp;B, найм, КДП, HR tech, социальная и корпоративная политика — Россия и мир</p>
+      </div>
+      <nav class="mainnav" id="mainnav" hidden>
+        <a href="/" class="active">📰 <span>Лента</span></a>
+        <a href="/admin">⚙️ <span>Сбор</span></a>
+      </nav>
+    </div>
+    <div class="top-meta">
+      <span class="pill hide-sm" id="updated"></span>
+      <span class="pill" id="totalPill"></span>
+      <a class="export-btn" id="exportBtn" href="/api/export" hidden title="Скачать один HTML-файл (лента + «Сбор» для просмотра) — например, чтобы отправить руководителю">⬇ <span>Скачать для отправки</span></a>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Светлая / тёмная тема">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Фильтры">
+    <div class="f-group">
+      <label class="sr-only" for="q">Поиск</label>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Поиск по заголовкам и тексту">
+      </div>
+    </div>
+    <div class="f-group">
+      <p class="f-title">Тема</p>
+      <div id="catList"></div>
+    </div>
+    <div class="f-group">
+      <p class="f-title">Тип материала</p>
+      <div id="kindList"></div>
+    </div>
+    <div class="f-group">
+      <p class="f-title" title="Страна источника. Россия — российские издатели; Мир — зарубежные. Неподтверждённые источники показаны только в разделе Все.">География источника</p>
+      <div class="seg" id="geoSeg" role="group" aria-label="География">
+        <button data-v="all" aria-pressed="true">Все</button>
+        <button data-v="ru" aria-pressed="false">Россия</button>
+        <button data-v="world" aria-pressed="false" title="Все страны, кроме России">Мир</button>
+      </div>
+    </div>
+    <div class="f-group">
+      <p class="f-title">Период</p>
+      <select class="sel" id="period" aria-label="Период">
+        <option value="7">За неделю</option>
+        <option value="30">За месяц</option>
+        <option value="90" selected>За 3 месяца</option>
+        <option value="0">За всё время</option>
+      </select>
+    </div>
+    <div class="f-group">
+      <p class="f-title">Сортировка</p>
+      <select class="sel" id="sort" aria-label="Сортировка">
+        <option value="practice">Сначала практики</option>
+        <option value="date">Сначала свежие</option>
+      </select>
+    </div>
+    <button class="reset" id="reset">Сбросить фильтры</button>
+  </aside>
+
+  <main>
+    <div class="chips" id="chips" role="group" aria-label="Быстрый выбор темы"></div>
+    <div class="results-bar">
+      <h2 id="resTitle">Все материалы</h2>
+      <span id="resCount"></span>
+    </div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <nav class="pager" id="pager" aria-label="Страницы"></nav>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <div class="m-bar" id="mBar"></div>
+    <button class="icon-btn m-close" id="mClose" aria-label="Закрыть">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="m-body">
+      <div class="m-badges" id="mBadges"></div>
+      <h2 id="mTitle"></h2>
+      <div class="m-date" id="mDate"></div>
+      <p class="m-text" id="mText"></p>
+      <div class="m-source">
+        <div class="src-line">Источник: <a id="mSrc" target="_blank" rel="noopener noreferrer"></a></div>
+        <div class="m-actions" id="mActions"></div>
+      </div>
+      <div class="m-mod" id="mMod" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+const CAT_ICON = {
+  labor_law: "⚖️", cnb: "💰", recruiting: "🎯", hr_admin: "🗂️",
+  hrtech: "🤖", social: "🤝", corporate: "🏢"
+};
+const KIND = {
+  practice: { label: "Практика / кейс", short: "Практика" },
+  analytics: { label: "Аналитика / исследование", short: "Аналитика" },
+  news: { label: "Новость", short: "Новость" },
+};
+const GRAD = {
+  labor_law: "linear-gradient(135deg,#3B82F6 0%,#41566D 100%)",
+  cnb: "linear-gradient(135deg,#92C143 0%,#45A19F 100%)",
+  recruiting: "linear-gradient(135deg,#F29957 0%,#ff6a88 100%)",
+  hr_admin: "linear-gradient(135deg,#64748b 0%,#323E48 100%)",
+  hrtech: "linear-gradient(135deg,#8B5CF6 0%,#3B82F6 100%)",
+  social: "linear-gradient(135deg,#EC4899 0%,#F29957 100%)",
+  corporate: "linear-gradient(135deg,#45A19F 0%,#41566D 100%)",
+};
+
+const SERVER = !DATA && location.protocol.startsWith("http");
+let items = [];
+let CATS = {};
+let META = {};
+/* HRD_SOURCE_GEOGRAPHY_V2 */
+/* Geography is the publisher's provenance, never the language or search query.
+ * Unknown publishers remain visible in All and require a registry review.
+ * This registry does not certify editorial quality (a separate source audit).
+ */
+function sourceGeography(item) {
+  const unknown = { region: 'unknown', source_country: null, geography_basis: 'unverified' };
+  let u;
+  try { u = new URL(item.url); } catch (_) { return unknown; }
+  if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password) return unknown;
+  const host = u.hostname.toLowerCase().replace(/\.$/, '');
+  const matches = domain => host === domain || host.endsWith('.' + domain);
+  const result = (country, basis) => ({ region: country === 'RU' ? 'ru' : 'world', source_country: country, geography_basis: basis });
+  // Shared hosting platforms are never assigned a country as a whole.
+  if (['t.me', 'telegram.me', 'www.t.me'].includes(host)) {
+    const parts = u.pathname.split('/').filter(Boolean);
+    const channel = (parts[0] === 's' ? parts[1] : parts[0] || '').toLowerCase();
+    // Official confirmation: https://mintrud.gov.ru/social/378
+    return channel === 'mintrudrf' ? result('RU', 'official-channel') : unknown;
+  }
+  const russianPublishers = [
+    'mintrud.gov.ru', 'rostrud.gov.ru', 'government.ru', 'kremlin.ru',
+    'sfr.gov.ru', 'nalog.gov.ru', 'rosstat.gov.ru', 'pravo.gov.ru',
+    'consultant.ru', 'garant.ru', 'klerk.ru', 'buh.ru', 'audit-it.ru',
+    'ppt.ru', '1c.ru', 'rbc.ru', 'tass.ru', 'rg.ru', 'pnp.ru',
+    'kommersant.ru', 'vedomosti.ru', 'interfax.ru', 'interfax-russia.ru',
+    'forbes.ru', 'hh.ru', 'superjob.ru', 'rabota.ru', 'huntflow.ru',
+    'e-xecutive.ru', 'vc.ru', 'sostav.ru', 'cnews.ru', 'tadviser.ru',
+    'gazeta.ru', 'lenta.ru', 'kp.ru', 'mk.ru', 'banki.ru', '1prime.ru',
+    'finmarket.ru', 'dp.ru', 'business-gazeta.ru'
+  ];
+  if (russianPublishers.some(matches)) return result('RU', 'publisher-registry');
+  const foreignPublishers = {
+    'devby.io': 'BY', 'obozrevatel.com': 'UA', 'rubryka.com': 'UA',
+    'ukragroconsult.com': 'UA', 'ua.news': 'UA', 'glavred.info': 'UA',
+    'socportal.info': 'UA', 'svobodanews.ru': 'FOREIGN',
+    'hrkatha.com': 'IN', 'hrdive.com': 'US', 'hrmorning.com': 'US',
+    'hrtechfeed.com': 'US', 'joshbersin.com': 'US', 'shrm.org': 'US',
+    'ere.net': 'US', 'hrexecutive.com': 'US', 'jdsupra.com': 'US',
+    'hrreporter.com': 'CA', 'hrgrapevine.com': 'GB', 'personneltoday.com': 'GB',
+    'hrzone.com': 'GB', 'thehrdirector.com': 'GB', 'hrdconnect.com': 'GB',
+    'aihr.com': 'NL', 'hcamag.com': 'FOREIGN', 'ilo.org': 'INTERNATIONAL',
+    'oecd.org': 'INTERNATIONAL', 'weforum.org': 'INTERNATIONAL',
+    'cipd.org': 'GB', 'un.org': 'INTERNATIONAL'
+  };
+  for (const [domain, country] of Object.entries(foreignPublishers)) {
+    if (matches(domain)) return result(country, 'publisher-registry');
+  }
+  // National publishing domains; commercially reused suffixes (.io/.me/.tv etc.)
+  // and .ru are deliberately not used as proof of publisher provenance.
+  const nationalDomains = { by: 'BY', ua: 'UA', kz: 'KZ', uz: 'UZ', kg: 'KG',
+    am: 'AM', az: 'AZ', ge: 'GE', md: 'MD', ee: 'EE', lv: 'LV', lt: 'LT',
+    uk: 'GB', au: 'AU', nz: 'NZ', ca: 'CA', us: 'US', in: 'IN', jp: 'JP',
+    cn: 'CN', sg: 'SG', hk: 'HK', de: 'DE', fr: 'FR', es: 'ES', it: 'IT',
+    nl: 'NL', be: 'BE', ch: 'CH', at: 'AT', pl: 'PL', cz: 'CZ', se: 'SE',
+    no: 'NO', dk: 'DK', fi: 'FI', ie: 'IE', pt: 'PT', za: 'ZA', br: 'BR' };
+  const country = nationalDomains[host.split('.').pop()];
+  return country ? result(country, 'national-publishing-domain') : unknown;
+}
+
+function normalizeGeography(item) {
+  return { ...item, ...sourceGeography(item) };
+}
+
+function applyData(d) {
+  items = ((d && d.items) || []).map(normalizeGeography);
+  CATS = (d && d.categories) || {};
+  META = (d && d.category_meta) || {};
+  items.forEach(it => { if (!Array.isArray(it.categories) || !it.categories.length) it.categories = [it.category]; if (!KIND[it.kind]) it.kind = "news"; });
+  if (d) {
+    const dt = new Date(d.generated_at);
+    $("updated").textContent = "Обновлено " + dt.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    $("totalPill").textContent = `${items.length} материалов · ${items.filter(i => i.region === "world").length} зарубежных · ${items.filter(i => i.region === "unknown").length} без подтверждённой страны`;
+  }
+}
+const DEFAULT_COLOR = { labor_law: "#3B82F6", cnb: "#92C143", recruiting: "#F29957", hr_admin: "#64748b", hrtech: "#8B5CF6", social: "#EC4899", corporate: "#45A19F" };
+const color = (c) => (META[c] && META[c].color) || DEFAULT_COLOR[c] || "#64748b";
+const icon = (c) => (META[c] && META[c].icon) || CAT_ICON[c] || "📌";
+const grad = (c) => (GRAD[c] && color(c).toLowerCase() === (DEFAULT_COLOR[c] || "").toLowerCase()) ? GRAD[c] : `linear-gradient(135deg,${color(c)} 0%,#41566D 100%)`;
+const state = { q: "", cats: new Set(), kinds: new Set(), geo: "all", period: 90, sort: "practice", page: 1, pageSize: 20 };
+
+const $ = (id) => document.getElementById(id);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "#";
+
+function timeAgo(iso) {
+  const d = new Date(iso), diff = (Date.now() - d) / 1000;
+  if (diff < 3600) return `${Math.max(1, Math.floor(diff / 60))} мин назад`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)} ч назад`;
+  const days = Math.floor(diff / 86400);
+  if (days === 1) return "Вчера";
+  if (days < 7) return `${days} дн. назад`;
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
+}
+const fullDate = (iso) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+
+function catBadge(c) {
+  return `<span class="badge round" style="background:color-mix(in srgb, ${color(c)} 16%, transparent);color:${color(c)}">${esc(CATS[c] || c)}</span>`;
+}
+
+/* ---------- Filtering ---------- */
+function basePass(it, ignore) {
+  if (state.period && (Date.now() - new Date(it.published)) / 864e5 > state.period) return false;
+  if (state.geo !== "all" && it.region !== state.geo) return false;
+  if (ignore !== "kind" && state.kinds.size && !state.kinds.has(it.kind)) return false;
+  if (ignore !== "cat" && state.cats.size && !it.categories.some(c => state.cats.has(c))) return false;
+  if (state.q) {
+    const hay = (it.title + " " + it.summary + " " + (it.title_ru || "") + " " + (it.summary_ru || "") + " " + it.source).toLowerCase();
+    if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+function filtered() {
+  const list = items.filter(it => basePass(it));
+  const rank = { practice: 0, analytics: 1, news: 2 };
+  list.sort((a, b) => state.sort === "practice"
+    ? (rank[a.kind] - rank[b.kind]) || (new Date(b.published) - new Date(a.published))
+    : new Date(b.published) - new Date(a.published));
+  return list;
+}
+
+/* ---------- Sidebar ---------- */
+function renderSidebar() {
+  const catCounts = {}, kindCounts = {};
+  items.forEach(it => {
+    if (basePass(it, "cat")) it.categories.forEach(c => catCounts[c] = (catCounts[c] || 0) + 1);
+    if (basePass(it, "kind")) kindCounts[it.kind] = (kindCounts[it.kind] || 0) + 1;
+  });
+  $("catList").innerHTML = Object.keys(CATS).map(c => `
+    <label class="opt"><input type="checkbox" data-cat="${c}" ${state.cats.has(c) ? "checked" : ""}>
+      <span class="dot" style="background:${color(c)}"></span>
+      <span class="lbl">${esc(CATS[c])}</span><span class="cnt">${catCounts[c] || 0}</span></label>`).join("");
+  $("kindList").innerHTML = Object.keys(KIND).map(k => `
+    <label class="opt"><input type="checkbox" data-kind="${k}" ${state.kinds.has(k) ? "checked" : ""}>
+      <span class="lbl">${KIND[k].label}</span><span class="cnt">${kindCounts[k] || 0}</span></label>`).join("");
+  $("chips").innerHTML = `<button class="chip" data-chip="" aria-pressed="${state.cats.size === 0}">Все темы</button>` +
+    Object.keys(CATS).map(c => `<button class="chip" data-chip="${c}" aria-pressed="${state.cats.size === 1 && state.cats.has(c)}">${icon(c)} ${esc(CATS[c])}</button>`).join("");
+  document.querySelectorAll("#geoSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.geo));
+}
+
+/* ---------- Cards ---------- */
+function cardHtml(it, idx) {
+  const img = it.image ? `<img src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  return `
+  <button class="card" data-id="${it.id}" aria-haspopup="dialog">
+    <div class="thumb" style="background:${grad(it.category)}">
+      ${img}
+      <span class="t-geo">${it.region === "ru" ? "RU" : it.region === "world" ? "🌍" : "Страна не подтверждена"}</span>
+      <span class="t-kind">${KIND[it.kind].short}</span>
+      <span class="t-cat">${icon(it.category)} ${esc(CATS[it.category] || it.category)}</span>
+    </div>
+    <div class="c-body">
+      <div class="badges">
+        <span class="badge">${esc(it.source)}</span>
+        ${it.categories.slice(1).map(catBadge).join("")}
+      </div>
+      <h3 class="c-title" ${it.title_ru ? `title="${esc(it.title)}"` : ""}>${esc(it.title_ru || it.title)}</h3>
+      <p class="c-desc">${esc(it.summary_ru || it.summary)}</p>
+      <div class="c-meta"><span>${timeAgo(it.published)}</span><span class="more">Подробнее →</span></div>
+    </div>
+  </button>`;
+}
+
+let current = [];
+function render() {
+  renderSidebar();
+  current = filtered();
+  const pages = Math.max(1, Math.ceil(current.length / state.pageSize));
+  state.page = Math.min(state.page, pages);
+  const slice = current.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
+
+  $("resTitle").textContent = state.cats.size === 1 ? CATS[[...state.cats][0]] : (state.cats.size ? "Выбранные темы" : "Все материалы");
+  $("resCount").textContent = `${current.length} ${plural(current.length, ["материал", "материала", "материалов"])}`;
+
+  $("grid").innerHTML = slice.length ? slice.map(cardHtml).join("") :
+    `<div class="empty" style="grid-column:1/-1"><h3>Материалы не найдены</h3><p>Попробуйте изменить фильтры, период или поисковый запрос.</p></div>`;
+
+  if (current.length <= state.pageSize) { $("pager").innerHTML = ""; return; }
+  const btns = [];
+  const add = (p, label = p, dis = false) => btns.push(`<button data-page="${p}" ${dis ? "disabled" : ""} ${p === state.page && label === p ? 'aria-current="page"' : ""}>${label}</button>`);
+  add(state.page - 1, "←", state.page === 1);
+  const win = new Set([1, pages, state.page - 1, state.page, state.page + 1].filter(p => p >= 1 && p <= pages));
+  let prev = 0;
+  [...win].sort((a, b) => a - b).forEach(p => { if (p - prev > 1) btns.push(`<button disabled>…</button>`); add(p); prev = p; });
+  add(state.page + 1, "→", state.page === pages);
+  $("pager").innerHTML = `<span>Страница ${state.page} из ${pages}</span><div class="pages">${btns.join("")}</div>
+    <label>На странице <select class="sel" id="pageSize" style="width:auto;height:32px;display:inline-block">
+      ${[20, 40, 80].map(n => `<option ${n === state.pageSize ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+}
+function plural(n, f) { const m10 = n % 10, m100 = n % 100; return f[m10 === 1 && m100 !== 11 ? 0 : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? 1 : 2]; }
+
+/* ---------- Modal ---------- */
+let lastFocus = null;
+function openModal(id) {
+  const it = items.find(x => x.id === id);
+  if (!it) return;
+  lastFocus = document.activeElement;
+  $("mBar").style.background = grad(it.category);
+  $("mBadges").innerHTML = it.categories.map(catBadge).join("") +
+    `<span class="badge round">${KIND[it.kind].label}</span>` +
+    `<span class="badge round">${it.region === "ru" ? "Россия" : it.region === "world" ? "Зарубежный источник" : "Страна источника не подтверждена"}</span>`;
+  const hasRu = !!(it.title_ru && it.lang !== "ru");
+  const showLang = (lang) => {
+    $("mTitle").textContent = lang === "ru" && hasRu ? it.title_ru : it.title;
+    $("mText").textContent = lang === "ru" && it.summary_ru ? it.summary_ru : it.summary;
+    $$("#langSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  };
+  if (hasRu) {
+    $("mBadges").insertAdjacentHTML("beforeend", `<span class="lang-seg" id="langSeg" role="group" aria-label="Язык"><button data-l="ru">Перевод</button><button data-l="en">Оригинал</button></span>`);
+    $$("#langSeg button").forEach(b => b.onclick = () => showLang(b.dataset.l));
+  }
+  showLang("ru");
+  $("mDate").textContent = fullDate(it.published);
+  const src = $("mSrc");
+  src.href = safeUrl(it.url);
+  src.textContent = `${it.source}${it.domain && !it.source.toLowerCase().includes(it.domain.split(".")[0]) ? " — " + it.domain : ""}`;
+  const acts = [`<a class="btn primary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a>`];
+  if (it.lang !== "ru") {
+    if (SERVER) {
+      acts.push(`<a class="btn" href="/read/${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Читать перевод полностью</a>`);
+    } else {
+      acts.push(`<a class="btn" href="https://translate.google.com/translate?sl=auto&tl=ru&u=${encodeURIComponent(it.url)}" target="_blank" rel="noopener noreferrer">Перевод страницы (Google)</a>`);
+      acts.push(`<span class="tr-note">Часть изданий (HRD, HR Dive, HR Grapevine и др.) блокирует переводчик Google — тогда страница не откроется. Перевод анонса показан выше.</span>`);
+    }
+  }
+  $("mActions").innerHTML = acts.join("");
+  if (SERVER) {
+    const mod = $("mMod");
+    mod.hidden = false;
+    mod.innerHTML = `<b>Модерация:</b>
+      <select id="mCat" aria-label="Тема">${Object.keys(CATS).map(c => `<option value="${c}" ${c === it.category ? "selected" : ""}>${esc(CATS[c])}</option>`).join("")}</select>
+      <select id="mKind" aria-label="Тип">${Object.keys(KIND).map(k => `<option value="${k}" ${k === it.kind ? "selected" : ""}>${KIND[k].short}</option>`).join("")}</select>
+      <button class="btn" id="mSave">Сохранить</button>
+      <button class="btn" id="mHide" style="color:#dc2626">Исключить из ленты</button>
+      <span class="note">${it.manual ? "✋ Тема поправлена вручную. " : ""}Правка сохраняется в базе и видна в журнале решений (вкладка «Сбор» → «Логи»).</span>
+      <details class="sum-edit"><summary>✎ Изменить описание</summary>
+        <textarea id="mSum" rows="4" aria-label="Описание">${esc(hasRu && it.summary_ru ? it.summary_ru : it.summary)}</textarea>
+        <div class="sum-row"><button class="btn" id="mSumSave">Сохранить описание</button><span class="note" style="flex-basis:auto">Ручное описание не перезапишется при пересборке.</span></div>
+      </details>`;
+    $("mSumSave").onclick = async () => {
+      const text = $("mSum").value.trim();
+      if (await moderate(it.id, { action: "summary", text })) {
+        if (hasRu && it.summary_ru) it.summary_ru = text; else it.summary = text;
+        $("mText").textContent = text; render();
+      }
+    };
+    $("mSave").onclick = async () => {
+      const r = await moderate(it.id, { action: "set", category: $("mCat").value, kind: $("mKind").value });
+      if (r) { Object.assign(it, { category: r.category, categories: r.categories, kind: r.kind, manual: 1 }); closeModal(); render(); }
+    };
+    $("mHide").onclick = async () => {
+      if (!confirm("Исключить материал из ленты? Его можно вернуть в журнале решений.")) return;
+      if (await moderate(it.id, { action: "hide" })) { items = items.filter(x => x.id !== it.id); closeModal(); render(); }
+    };
+  }
+  $("overlay").classList.add("open");
+  $("overlay").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("mClose").focus();
+}
+function closeModal() {
+  $("overlay").classList.remove("open");
+  $("overlay").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+
+async function moderate(id, body) {
+  try {
+    const r = await fetch(`/api/articles/${id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    return d;
+  } catch (e) { alert("Не удалось сохранить: " + e.message); return null; }
+}
+
+/* ---------- Events ---------- */
+let qTimer;
+$("q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); state.page = 1; render(); }, 250); });
+$("filters").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.cat) { t.checked ? state.cats.add(t.dataset.cat) : state.cats.delete(t.dataset.cat); }
+  else if (t.dataset.kind) { t.checked ? state.kinds.add(t.dataset.kind) : state.kinds.delete(t.dataset.kind); }
+  else if (t.id === "period") state.period = +t.value;
+  else if (t.id === "sort") state.sort = t.value;
+  else return;
+  state.page = 1; render();
+});
+$("geoSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.geo = b.dataset.v; state.page = 1; render(); });
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-chip]"); if (!b) return;
+  state.cats = b.dataset.chip ? new Set([b.dataset.chip]) : new Set(); state.page = 1; render();
+});
+$("reset").addEventListener("click", () => {
+  Object.assign(state, { q: "", cats: new Set(), kinds: new Set(), geo: "all", period: 90, sort: "practice", page: 1 });
+  $("q").value = ""; $("period").value = "90"; $("sort").value = "practice"; render();
+});
+$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openModal(c.dataset.id); });
+$("pager").addEventListener("click", e => {
+  const b = e.target.closest("button[data-page]"); if (!b || b.disabled) return;
+  state.page = +b.dataset.page; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+$("pager").addEventListener("change", e => { if (e.target.id === "pageSize") { state.pageSize = +e.target.value; state.page = 1; render(); } });
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeModal(); });
+$("mClose").addEventListener("click", closeModal);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { if ($("overlay").classList.contains("open")) closeModal(); else toggleFilters(false); }
+  if (e.key === "Tab" && $("overlay").classList.contains("open")) {
+    const f = [...$("modal").querySelectorAll("a[href],button")];
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+function toggleFilters(open) { $("filters").classList.toggle("open", open); $("scrim").classList.toggle("open", open); }
+$("filtersToggle").addEventListener("click", () => toggleFilters(!$("filters").classList.contains("open")));
+$("scrim").addEventListener("click", () => toggleFilters(false));
+$("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("hrd-theme", root.dataset.theme); } catch (_) {}
+});
+try { const t = localStorage.getItem("hrd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+
+/* ---------- Init ---------- */
+if (DATA) {
+  applyData(DATA);
+  render();
+  if (window.HRD_SNAPSHOT_NAV) {  // файл для просмотра: лента и «Сбор» в одном файле
+    $("mainnav").hidden = false;
+    $("mainnav").addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a) return;
+      e.preventDefault();
+      if (a.getAttribute("href") === "/admin") window.parent.postMessage({ hrd: "admin" }, "*");
+    });
+  }
+} else if (SERVER) {
+  $("mainnav").hidden = false;
+  $("exportBtn").hidden = false;
+  $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Загрузка…</h3></div>`;
+  fetch("/api/feed").then(r => r.json()).then(d => { applyData(d); render(); })
+    .catch(e => { $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Сервер не отвечает</h3><p>Запустите «Запустить HR-дайджест.command» и обновите страницу. (${esc(e.message)})</p></div>`; });
+} else {
+  render();
+}
+</script>
+</body>
+</html>
