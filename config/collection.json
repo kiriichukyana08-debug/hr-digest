@@ -2294,13 +2294,28 @@
       "group_name": "Telegram · подбор и найм",
       "custom": 0,
       "created_at": "2026-10-22T09:44:51+00:00"
+    },
+    {
+      "id": 154,
+      "slug": "hr_portal_website",
+      "name": "HR-Portal · статьи",
+      "type": "rss",
+      "url": "https://hr-portal.ru/hrrss.xml",
+      "query": null,
+      "lang": "ru",
+      "topic": null,
+      "region": "ru",
+      "general": 0,
+      "group_name": "Россия · HR-издания",
+      "custom": 1,
+      "created_at": "2026-12-03T08:30:00+00:00"
     }
   ],
   "profiles": [
     {
       "id": "4562d3e3e873",
       "name": "HR — российские RSS",
-      "description": "Хабр, деловые и бухгалтерские ленты: только материалы с HR-признаками.",
+      "description": "Российские HR-издания, включая HR-Portal, деловые и бухгалтерские ленты: только материалы с HR-признаками.",
       "type": "rss",
       "source_ids": [
         1,
@@ -2314,7 +2329,8 @@
         9,
         10,
         11,
-        12
+        12,
+        154
       ],
       "exclude_words": [],
       "min_relevance": 10,
