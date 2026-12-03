@@ -120,6 +120,36 @@ _BLOCK = re.compile(r"(?is)<(h2|h3|p|li|blockquote)\b[^>]*>(.*?)</\1>")
 _BYLINE = re.compile(r"^(by\s|posted\b|published\b|updated\b|written by|author:|\d+\s*min(ute)?s?\s+read|share\b|tags?:)", re.I)
 GAP = 1200  # знаков разметки между абзацами, после которых начинается новый блок страницы
 
+def access_restriction(page: str) -> str | None:
+    """Read explicit access flags only; never fetch or reconstruct gated text."""
+    for m in re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script>', page, re.I):
+        attrs, raw = m.groups()
+        if '__NEXT_DATA__' not in attrs and 'ld+json' not in attrs.lower():
+            continue
+        try:
+            data = json.loads(raw)
+        except (ValueError, TypeError):
+            continue
+        if '__NEXT_DATA__' in attrs:
+            material = (data.get('props', {}).get('pageProps', {}).get('material') or {}) if isinstance(data, dict) else {}
+            if isinstance(material, dict) and material.get('isPaywall') in (True, 'true', 'True'):
+                return 'paywall'
+        else:
+            def restricted_article(value):
+                if isinstance(value, list):
+                    return any(restricted_article(v) for v in value)
+                if not isinstance(value, dict):
+                    return False
+                types = value.get('@type', [])
+                types = [types] if isinstance(types, str) else types
+                article = any(t in ('Article', 'NewsArticle', 'BlogPosting', 'Report', 'ScholarlyArticle') for t in types)
+                if article and value.get('isAccessibleForFree') in (False, 'false', 'False'):
+                    return True
+                return restricted_article(value.get('@graph', []))
+            if restricted_article(data):
+                return 'paywall'
+    return None
+
 
 def extract_article(page: str, title: str = "", max_chars: int = 14_000) -> list[dict]:
     """Основной текст статьи: [{type: 'h'|'p', text}].
@@ -188,8 +218,9 @@ def get_article_text(store: Store, aid: str, url: str, title: str = "", refresh:
         from .engine import _meta  # описание и картинка страницы — для коротких анонсов
         meta = {"description": clean_text(_meta(page, "og:description", "description", "twitter:description")),
                 "image": _meta(page, "og:image", "twitter:image")}
-        blocks = extract_article(page, title)
-        status = "ok" if sum(len(b["text"]) for b in blocks) >= 400 else "short"
+        restricted = access_restriction(page)
+        blocks = [] if restricted else extract_article(page, title)
+        status = restricted or ("ok" if sum(len(b["text"]) for b in blocks) >= 400 else "short")
         if status == "short":
             blocks = []
     else:

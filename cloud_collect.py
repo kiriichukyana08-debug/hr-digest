@@ -33,7 +33,7 @@ def configure(store):
     import_rows(store, 'profiles', cfg['profiles'])
     store.set_setting('labeling', cfg['labeling'])
     # A cached DB is never allowed to retain credentials or publishing settings.
-    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded')")
+    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded','article_access_review_v1')")
     store.set_setting('telegram_seeded', True)
 
 def bootstrap(store, public_dir):
@@ -58,6 +58,28 @@ def normalize(store):
     with store.conn() as conn:
         for row in conn.execute('SELECT id,url FROM articles').fetchall():
             conn.execute('UPDATE articles SET region=? WHERE id=?', (source_region(row['url']),row['id']))
+
+def audit_existing_rbc(store):
+    """Recheck existing RBC cards once, including descriptions cached before the fix."""
+    if store.get_setting('article_access_review_v1'):
+        return
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.parse import urlsplit
+    from hrd.translate import get_article_text
+    rows = [r for r in store.q('SELECT id,url,title FROM articles WHERE hidden=0')
+            if (urlsplit(r['url']).hostname or '').lower().removeprefix('www.') in ('rbc.ru','pro.rbc.ru')]
+    known = 'https://www.rbc.ru/business/03/12/2026/6b0ea2489100213a9c31eb1c'
+    def check(row):
+        result = get_article_text(store,row['id'],row['url'],row['title'],refresh=True)
+        return row,result['status']
+    blocked = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for row,status in pool.map(check,rows):
+            if status == 'paywall' or row['url'] == known:
+                store.x('UPDATE articles SET hidden=1 WHERE id=?',(row['id'],))
+                blocked.append({'id':row['id'],'url':row['url'],'reason':'paywall'})
+    store.set_setting('article_access_review_v1',{'checked_at':now_iso(),'reviewed':len(rows),'excluded':blocked})
+    print(json.dumps({'access_review':'RBC','reviewed':len(rows),'paywall_excluded':len(blocked)},ensure_ascii=False),flush=True)
 
 def export_public(store, output, check_time):
     import server
@@ -107,6 +129,7 @@ def main():
         if failed_jobs or not total_sources or failed_sources > total_sources / 2 or not found:
             raise RuntimeError('Collection health check failed; keeping the last published feed')
     normalize(store)
+    audit_existing_rbc(store)
     cutoff=(datetime.now(timezone.utc)-timedelta(days=30)).isoformat()
     store.x('DELETE FROM job_logs WHERE ts<?',(cutoff,))
     store.x('DELETE FROM decisions WHERE ts<?',(cutoff,))

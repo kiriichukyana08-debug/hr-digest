@@ -668,7 +668,7 @@ class JobRunner:
         self.check_cancel()
 
         # 4. Полный текст статей — по нему строится краткое описание «о чём статья»
-        if opts["enrich"]:
+        if fresh:
             from .translate import get_article_text  # здесь, чтобы не было циклического импорта
             t0 = time.time()
             todo = fresh[: opts["enrich_limit"]]
@@ -677,11 +677,13 @@ class JobRunner:
             def load(it):
                 if it.get("_blocks_preset"):
                     it["_blocks"] = it["_blocks_preset"]
+                    it["_access_status"] = "ok"
                     st.x("INSERT OR REPLACE INTO article_texts(article_id,status,http,blocks,fetched_at) VALUES(?,?,?,?,?)",
                          (article_id(it["url"]), "ok", 200, json.dumps(it["_blocks"], ensure_ascii=False), now_iso()))
                     return "ok", 200
                 txt = get_article_text(st, article_id(it["url"]), it["url"], it["title"])
                 it["_blocks"] = txt["blocks"]
+                it["_access_status"] = txt["status"]
                 desc = txt.get("description") or ""
                 if not txt["blocks"] and len(desc) > len(it["_body"]):
                     it["_body"] = desc
@@ -696,8 +698,8 @@ class JobRunner:
                     if status == "ok":
                         self.funnel["enriched"] += 1
                     else:
-                        why = "сайт не отдал страницу" if status == "blocked" else "на странице мало текста"
-                        st.log(self.jid, "enrich", f"{it['title'][:90]} — {why} (HTTP {http}); описание по анонсу",
+                        why = "платный доступ" if status == "paywall" else "сайт не отдал страницу" if status == "blocked" else "на странице мало текста"
+                        st.log(self.jid, "enrich", f"{it['title'][:90]} — {why} (HTTP {http}); материал не пройдёт проверку доступности",
                                "warn", it["source"], meta={"url": it["url"]})
                     self.progress("enrich", done / max(1, len(todo)))
                     if done % 20 == 0:
@@ -711,6 +713,12 @@ class JobRunner:
         ts = now_iso()
         from .summarize import summarize as describe
         for it in fresh:
+            if it.get("_access_status") != "ok":
+                reason = "платный доступ: полный текст закрыт подпиской" if it.get("_access_status") == "paywall" else "не подтверждён доступный текст статьи"
+                self.funnel["rejected"] += 1
+                self.src_stat(it["source_key"])["rejected"] += 1
+                self.decision(it, "rejected", reason)
+                continue
             lead = summarize(it["_body"], it["title"])
             it["summary"] = describe(it["title"], it.get("_blocks"), text=it["_body"], lang=it["lang"],
                                      kind=it.get("kind", "news"), lead=lead) or lead
