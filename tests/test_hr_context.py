@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from hrd.engine import Classifier
 from hrd.store import Store, now_iso
 from cloud_collect import audit_existing_hr_context, import_rows
@@ -46,5 +47,20 @@ class ContextTests(unittest.TestCase):
             self.assertEqual(store.one("SELECT hidden FROM articles WHERE id='politics'")['hidden'],1)
             self.assertEqual(store.one("SELECT hidden FROM articles WHERE id='law'")['hidden'],0)
             self.assertEqual(store.one('SELECT COUNT(*) n FROM articles')['n'],2)
+
+    def test_refined_audit_restores_good_cards_from_the_first_pass_but_not_paywalls(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);store=Store(root/'test.sqlite3')
+            common={'source':'HR','lang':'ru','region':'ru','category':'labor_law','categories':['labor_law'],
+                    'kind':'news','relevance':30,'published':now_iso(),'first_seen':now_iso(),'last_seen':now_iso(),'hidden':1}
+            import_rows(store,'articles',[{**common,'id':'good','canonical':'https://example.org/good','url':'https://example.org/good','title':'Как оформить отсутствие совместителя в командировке','summary':'Роструд разъяснил кадровый вопрос.'},
+                                        {**common,'id':'paid','canonical':'https://example.org/paid','url':'https://example.org/paid','title':'Трудовой кодекс','summary':'Только анонс'}])
+            store.x('INSERT INTO article_texts(article_id,status,http,blocks,fetched_at) VALUES(?,?,?,?,?)',('paid','paywall',200,'[]',now_iso()))
+            store.set_setting('hr_context_review_v1',{'excluded':2})
+            (root/'config').mkdir()
+            (root/'config/context-review-baseline.json').write_text(json.dumps([{'id':i,'category':'labor_law','categories':['labor_law']} for i in ['good','paid']]))
+            with patch('cloud_collect.ROOT',root):audit_existing_hr_context(store)
+            self.assertEqual(store.one("SELECT hidden FROM articles WHERE id='good'")['hidden'],0)
+            self.assertEqual(store.one("SELECT hidden FROM articles WHERE id='paid'")['hidden'],1)
 
 if __name__=='__main__':unittest.main()

@@ -33,7 +33,7 @@ def configure(store):
     import_rows(store, 'profiles', cfg['profiles'])
     store.set_setting('labeling', cfg['labeling'])
     # A cached DB is never allowed to retain credentials or publishing settings.
-    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded','article_access_review_v1','hr_context_review_v1')")
+    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded','article_access_review_v1','hr_context_review_v1','hr_context_review_v2')")
     store.set_setting('telegram_seeded', True)
 
 def bootstrap(store, public_dir):
@@ -82,9 +82,20 @@ def audit_existing_rbc(store):
     print(json.dumps({'access_review':'RBC','reviewed':len(rows),'paywall_excluded':len(blocked)},ensure_ascii=False),flush=True)
 
 def audit_existing_hr_context(store):
-    if store.get_setting('hr_context_review_v1'):
+    if store.get_setting('hr_context_review_v2'):
         return
     from hrd.relevance_guard import off_topic_reason, labor_law_evidence, business_layoff
+    # Undo the overly broad first pass, using only cards visible in the verified
+    # pre-review public feed. Never unhide a confirmed paywall or political card.
+    restored = 0
+    if store.get_setting('hr_context_review_v1'):
+        baseline=json.loads((ROOT/'config/context-review-baseline.json').read_text())
+        for before in baseline:
+            row=store.one('SELECT a.id,a.title,a.summary,a.hidden,a.manual,t.status FROM articles a LEFT JOIN article_texts t ON t.article_id=a.id WHERE a.id=?',(before['id'],))
+            if not row or row.get('manual') or row.get('status')=='paywall' or off_topic_reason(row['title'],row.get('summary') or ''):
+                continue
+            store.x('UPDATE articles SET hidden=0,category=?,categories=? WHERE id=?',(before['category'],json.dumps(before['categories']),before['id']))
+            restored += int(bool(row['hidden']))
     excluded = reassigned = 0
     for row in store.q('SELECT id,title,summary,categories,category FROM articles WHERE hidden=0 AND manual=0'):
         text = row['title'] + '. ' + (row['summary'] or '')
@@ -92,15 +103,13 @@ def audit_existing_hr_context(store):
             store.x('UPDATE articles SET hidden=1 WHERE id=?',(row['id'],));excluded += 1
             continue
         cats = row['categories'] or [row['category']]
-        if 'labor_law' in cats and not labor_law_evidence(text):
+        if 'labor_law' in cats and not labor_law_evidence(text) and business_layoff(text):
             cats = [c for c in cats if c != 'labor_law']
-            if not cats and business_layoff(text):cats = ['corporate']
+            if not cats:cats = ['corporate']
             if cats:
                 store.x('UPDATE articles SET category=?,categories=? WHERE id=?',(cats[0],json.dumps(cats),row['id']));reassigned += 1
-            else:
-                store.x('UPDATE articles SET hidden=1 WHERE id=?',(row['id'],));excluded += 1
-    store.set_setting('hr_context_review_v1',{'checked_at':now_iso(),'excluded':excluded,'reassigned':reassigned})
-    print(json.dumps({'hr_context_review':True,'excluded':excluded,'reassigned':reassigned}),flush=True)
+    store.set_setting('hr_context_review_v2',{'checked_at':now_iso(),'excluded':excluded,'reassigned':reassigned,'restored':restored})
+    print(json.dumps({'hr_context_review':True,'excluded':excluded,'reassigned':reassigned,'restored':restored}),flush=True)
 
 def export_public(store, output, check_time):
     import server

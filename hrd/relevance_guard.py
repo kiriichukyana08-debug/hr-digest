@@ -7,7 +7,11 @@ LEGAL = re.compile(
     r'незаконн\w*\s+увольнен|увольнен\w*.{0,55}незакон|восстанов\w*.{0,35}работ|'
     r'процедур\w*.{0,25}увольнен|коллективн\w*\s+договор|'
     r'employment\s+(?:law|rights|contract|tribunal)|labou?r\s+law|wrongful\s+(?:termination|dismissal)|'
-    r'unfair\s+dismissal|minimum\s+wage|\bflsa\b|\beeoc\b', re.I)
+    r'unfair\s+dismissal|minimum\s+wage|\bflsa\b|\beeoc\b|'
+    r'совместител|командиров|больничн|декрет|оплачиваем\w*\s+отпуск|'
+    r'рабоч\w*\s+врем|производственн\w*\s+травм|\bроструд\b|'
+    r'trade\s+union|union\s+membership|severance|whistleblow|\btupe\b|'
+    r'\btribunal\b|discrimination\s+claim|maternity\s+discrimination', re.I)
 WORKER = re.compile(r'работник|работодател|сотрудник|персонал|employee|employer|worker', re.I)
 RIGHTS = re.compile(r'\bправ[ао]\b|обязанност\w*\s+работодател|договор|гаранти|компенсац|отпуск|overtime|rights|entitle|contract|tribunal', re.I)
 POLITICAL_OFFICE = re.compile(r'президент|министр|губернатор|чиновник|полици|администраци|president|minister|police|governor', re.I)
