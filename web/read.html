@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевод · HR-дайджест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css">
+<style>
+  .reader { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  .reader h1 { font-size: 28px; line-height: 1.25; margin: 14px 0 6px; }
+  .orig-title { color: var(--text-3); font-size: 14px; margin-bottom: 14px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--text-3); }
+  .notice { margin: 18px 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13px; color: var(--text-2); }
+  .notice.warn { background: var(--warn-soft); color: var(--text); }
+  .lead { font-size: 17px; line-height: 1.6; font-weight: 600; margin: 0 0 18px; }
+  .body p { font-size: 16.5px; line-height: 1.7; margin: 0 0 14px; }
+  .body h2 { font-size: 19px; margin: 26px 0 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .loading { text-align: center; padding: 70px 10px; color: var(--text-3); }
+  .spinner { width: 34px; height: 34px; border: 3px solid var(--surface-3); border-top-color: var(--primary); border-radius: 50%; margin: 0 auto 16px; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .side .col h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); margin-bottom: 10px; }
+  .side p { font-size: 14.5px; }
+  @media (max-width: 760px) { .side { grid-template-columns: 1fr; } .reader h1 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/">
+      <span class="brand-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      <span>HR-дайджест</span>
+    </a>
+    <nav class="mainnav"><a href="/">📰 Лента</a><a href="/admin">⚙️ Сбор</a></nav>
+    <div class="top-right">
+      <div class="seg" id="mode" role="group" aria-label="Язык" hidden>
+        <button data-m="ru" class="on">Перевод</button><button data-m="en">Оригинал</button><button data-m="side">Рядом</button>
+      </div>
+    </div>
+  </div>
+</header>
+<article class="reader" id="r">
+  <div class="loading"><div class="spinner"></div><b>Загружаю статью и перевожу…</b><div class="small" style="margin-top:6px">Первый раз это занимает 5–20 секунд, дальше перевод открывается мгновенно.</div></div>
+</article>
+<script>
+"use strict";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const id = location.pathname.split("/").pop();
+const KIND = { practice: "Практика / кейс", analytics: "Аналитика", news: "Новость" };
+let data = null, mode = "ru";
+try { const t = localStorage.getItem("hrd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) { /* приватный режим */ }
+
+// Анонс не показываем, если он повторяет начало статьи (у многих сайтов анонс = первые абзацы)
+function showLead(lead, blocks, full) {
+  if (!lead) return false;
+  if (!full || mode === "side") return !full;
+  const norm = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const head = norm(blocks.slice(0, 4).map(b => b.text).join(" "));
+  const probe = norm(lead).split(" ").slice(0, 8).join(" ");
+  return !head.includes(probe);
+}
+const blocksHtml = (blocks) => blocks.map(b => b.type === "h" ? `<h2>${esc(b.text)}</h2>` : `<p>${esc(b.text)}</p>`).join("");
+
+function render() {
+  const { article: a, translation: t } = data;
+  const ru = t.blocks_ru || [], en = t.blocks_en || [];
+  const untranslated = t.status === "untranslated";
+  const full = t.status === "full" || untranslated;
+  document.title = (a.title_ru || a.title) + " · HR-дайджест";
+  const gUrl = `https://translate.google.com/translate?sl=auto&tl=ru&u=${encodeURIComponent(a.url)}`;
+  const yUrl = `https://translate.yandex.ru/translate?url=${encodeURIComponent(a.url)}&lang=en-ru`;
+  const titleMain = mode === "en" ? a.title : (a.title_ru || a.title);
+  const lead = mode === "en" ? a.summary : (a.summary_ru || a.summary);
+  let body;
+  if (!full) body = "";
+  else if (mode === "side") body = `<div class="side"><div class="col"><h3>Перевод</h3>${blocksHtml(ru)}</div><div class="col"><h3>Оригинал</h3>${blocksHtml(en)}</div></div>`;
+  else body = blocksHtml(mode === "en" ? en : ru);
+  document.getElementById("r").innerHTML = `
+    <div class="meta"><a href="/">← К ленте</a><span>·</span><span>${esc(a.source)}</span><span>·</span><span>${new Date(a.published).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}</span><span class="chip">${esc(KIND[a.kind] || "")}</span></div>
+    <h1>${esc(titleMain)}</h1>
+    ${mode !== "en" && a.title_ru ? `<div class="orig-title">${esc(a.title)}</div>` : ""}
+    <div class="notice ${full && !untranslated ? "" : "warn"}">${untranslated
+      ? `⏳ ${esc(t.note)}`
+      : full
+      ? "🌐 Машинный перевод Google. Статью загрузил сервер дайджеста, поэтому перевод работает и для сайтов, которые блокируют переводчик Google."
+      : `⚠️ Полный текст недоступен: ${esc(t.note || "сайт не отдал страницу")}. Ниже — перевод анонса. Полную статью можно открыть в оригинале.`}</div>
+    ${showLead(lead, mode === "en" ? en : ru, full) ? `<p class="lead">${esc(lead)}</p>` : ""}
+    <div class="body">${body}</div>
+    <div class="actions">
+      <a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a>
+      <button class="btn" id="refresh" title="Скачать статью и перевести заново">↻ Перевести заново</button>
+    </div>
+    <div class="small muted">Перевод страницы целиком (сайт может не пустить переводчик): <a href="${gUrl}" target="_blank" rel="noopener noreferrer">Google</a> · <a href="${yUrl}" target="_blank" rel="noopener noreferrer">Яндекс</a></div>`;
+  document.getElementById("refresh").onclick = () => load(true);
+}
+
+async function load(refresh = false) {
+  if (refresh) document.getElementById("r").innerHTML = `<div class="loading"><div class="spinner"></div><b>Перевожу заново…</b></div>`;
+  try {
+    const r = await fetch(`/api/read/${encodeURIComponent(id)}${refresh ? "?refresh=1" : ""}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    data = d;
+    document.getElementById("mode").hidden = d.translation.status !== "full";
+    render();
+  } catch (e) {
+    document.getElementById("r").innerHTML = `<div class="loading"><b>Не удалось открыть перевод</b><div class="small" style="margin-top:6px">${esc(e.message)}</div><div style="margin-top:14px"><button class="btn" onclick="location.reload()">Повторить</button> <a class="btn" href="/">К ленте</a></div></div>`;
+  }
+}
+document.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
+  mode = b.dataset.m;
+  document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b));
+  if (data) render();
+});
+load();
+</script>
+</body>
+</html>

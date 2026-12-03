@@ -1,0 +1,8 @@
+data/
+public/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite3*
+HR-дайджест_для_отправки.html
