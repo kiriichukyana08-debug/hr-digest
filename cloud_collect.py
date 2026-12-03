@@ -33,7 +33,7 @@ def configure(store):
     import_rows(store, 'profiles', cfg['profiles'])
     store.set_setting('labeling', cfg['labeling'])
     # A cached DB is never allowed to retain credentials or publishing settings.
-    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded','article_access_review_v1')")
+    store.x("DELETE FROM settings WHERE key NOT IN ('labeling','telegram_seeded','article_access_review_v1','hr_context_review_v1')")
     store.set_setting('telegram_seeded', True)
 
 def bootstrap(store, public_dir):
@@ -80,6 +80,27 @@ def audit_existing_rbc(store):
                 blocked.append({'id':row['id'],'url':row['url'],'reason':'paywall'})
     store.set_setting('article_access_review_v1',{'checked_at':now_iso(),'reviewed':len(rows),'excluded':blocked})
     print(json.dumps({'access_review':'RBC','reviewed':len(rows),'paywall_excluded':len(blocked)},ensure_ascii=False),flush=True)
+
+def audit_existing_hr_context(store):
+    if store.get_setting('hr_context_review_v1'):
+        return
+    from hrd.relevance_guard import off_topic_reason, labor_law_evidence, business_layoff
+    excluded = reassigned = 0
+    for row in store.q('SELECT id,title,summary,categories,category FROM articles WHERE hidden=0 AND manual=0'):
+        text = row['title'] + '. ' + (row['summary'] or '')
+        if off_topic_reason(row['title'],row['summary'] or ''):
+            store.x('UPDATE articles SET hidden=1 WHERE id=?',(row['id'],));excluded += 1
+            continue
+        cats = row['categories'] or [row['category']]
+        if 'labor_law' in cats and not labor_law_evidence(text):
+            cats = [c for c in cats if c != 'labor_law']
+            if not cats and business_layoff(text):cats = ['corporate']
+            if cats:
+                store.x('UPDATE articles SET category=?,categories=? WHERE id=?',(cats[0],json.dumps(cats),row['id']));reassigned += 1
+            else:
+                store.x('UPDATE articles SET hidden=1 WHERE id=?',(row['id'],));excluded += 1
+    store.set_setting('hr_context_review_v1',{'checked_at':now_iso(),'excluded':excluded,'reassigned':reassigned})
+    print(json.dumps({'hr_context_review':True,'excluded':excluded,'reassigned':reassigned}),flush=True)
 
 def export_public(store, output, check_time):
     import server
@@ -130,6 +151,7 @@ def main():
             raise RuntimeError('Collection health check failed; keeping the last published feed')
     normalize(store)
     audit_existing_rbc(store)
+    audit_existing_hr_context(store)
     cutoff=(datetime.now(timezone.utc)-timedelta(days=30)).isoformat()
     store.x('DELETE FROM job_logs WHERE ts<?',(cutoff,))
     store.x('DELETE FROM decisions WHERE ts<?',(cutoff,))

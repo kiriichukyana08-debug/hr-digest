@@ -27,6 +27,7 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, quote_plus, urlencode, urlparse, urlunparse
 
 from .store import Store, now_iso
+from .relevance_guard import off_topic_reason, labor_law_evidence, business_layoff
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -392,6 +393,12 @@ class Classifier:
         general = bool(source.get("general"))
         hint = source.get("topic") if source.get("type") in ("rss", "telegram") else None
         res: dict = {"accepted": False, "reason": "", "matched": {}}
+        context = title + '. ' + body
+        off_topic = off_topic_reason(title, body)
+        if off_topic:
+            res['reason'] = off_topic
+            return res
+        legal_context = labor_law_evidence(context)
         anchor = None
         if general or query_topic:
             anchor = self.anchor(f"{title}. {body} {extra_terms}")
@@ -399,6 +406,17 @@ class Classifier:
                 res["reason"] = "нет HR-признака (работник, работодатель, найм…)"
                 return res
         scores, strong, matched = self.score(title, body + " " + extra_terms)
+        if not legal_context:
+            for mapping in (scores, strong, matched):
+                mapping.pop('labor_law', None)
+            if query_topic == 'labor_law':
+                query_topic = None
+            if hint == 'labor_law':
+                hint = None
+        if business_layoff(context) and not legal_context:
+            scores['corporate'] = max(3, scores.get('corporate', 0))
+            strong['corporate'] = max(3, strong.get('corporate', 0))
+            matched.setdefault('corporate', []).append('сокращение персонала в компании')
         res["matched"] = {"темы": matched}
         if anchor:
             res["matched"]["hr_признак"] = anchor
