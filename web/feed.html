@@ -33,7 +33,7 @@
     --c-social: #EC4899;     --c-social-soft: #fce7f3;
     --c-corporate: #45A19F;  --c-corporate-soft: #d5eeed;
   }
-  :root { color-scheme: light; --header-height: 88px; }
+  :root { color-scheme: light; --header-height: 64px; }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -52,7 +52,7 @@
     position: sticky; top: 0; z-index: 20; background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-  .top-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 88px; padding: 12px 24px; }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 64px; padding: 12px 24px; }
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 280px; }
   .brand-icon {
     width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center;
@@ -61,10 +61,12 @@
   .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
   .brand p { margin: 0; max-width: 360px; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .top-meta { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
-  .top-control { display: grid; gap: 4px; }
-  .top-control > span { font-size: 12px; font-weight: 700; color: var(--text-3); }
-  .top-control select.sel { width: auto; min-width: 158px; height: 40px; font-size: 14px; background: var(--surface); }
-  .top-meta .reset { width: auto; height: 40px; padding: 0 14px; font-size: 14px; }
+  .filter-toolbar { display: flex; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+  .filter-actions { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .filter-control { display: grid; gap: 4px; }
+  .filter-control > span { font-size: 12px; font-weight: 700; color: var(--text-3); }
+  .filter-control select.sel { width: auto; min-width: 158px; height: 42px; font-size: 14px; background: var(--surface); }
+  .filter-actions .reset { width: auto; height: 42px; padding: 0 14px; font-size: 14px; }
   .top-meta .export-btn { align-self: flex-end; height: 40px; }
   button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
   .icon-btn {
@@ -127,7 +129,7 @@
   .reset:hover { background: var(--surface-2); }
 
   /* Topic dropdown */
-  .topics { position: relative; width: fit-content; max-width: 100%; margin-bottom: 20px; }
+  .topics { position: relative; width: fit-content; max-width: 100%; margin-bottom: 0; }
   .topics > summary { display: flex; align-items: center; gap: 14px; min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; }
   .topics > summary::-webkit-details-marker { display: none; }
   .topics > summary::after { content: ''; width: 8px; height: 8px; margin: -4px 2px 0 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
@@ -225,11 +227,10 @@
   }
   @media (max-width: 600px) {
     .top-inner { gap: 10px; padding: 10px 16px; }
-    .brand { flex-basis: 100%; }
-    .top-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; }
-    .top-control { min-width: 0; }
-    .top-control select.sel { width: 100%; min-width: 0; padding: 0 8px; font-size: 13px; }
-    .top-meta .reset { grid-column: 1 / -1; width: 100%; }
+    .filter-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; }
+    .filter-control { min-width: 0; }
+    .filter-control select.sel { width: 100%; min-width: 0; padding: 0 8px; font-size: 13px; }
+    .filter-actions .reset { grid-column: 1 / -1; width: 100%; }
     .topics-selection { max-width: 190px; }
   }
   .scrim { position: fixed; inset: 0; z-index: 35; background: var(--overlay); display: none; }
@@ -257,23 +258,6 @@
       </nav>
     </div>
     <div class="top-meta">
-    <label class="top-control">
-      <span>Период</span>
-      <select class="sel" id="period" aria-label="Период">
-        <option value="7">За неделю</option>
-        <option value="30">За месяц</option>
-        <option value="90" selected>За 3 месяца</option>
-        <option value="0">За всё время</option>
-      </select>
-    </label>
-    <label class="top-control">
-      <span>Сортировка</span>
-      <select class="sel" id="sort" aria-label="Сортировка">
-        <option value="practice">Сначала практики</option>
-        <option value="date">Сначала свежие</option>
-      </select>
-    </label>
-    <button class="reset" id="reset">Сбросить фильтры</button>
       <a class="export-btn" id="exportBtn" href="/api/export" hidden title="Скачать один HTML-файл (лента + «Сбор» для просмотра) — например, чтобы отправить руководителю">⬇ <span>Скачать для отправки</span></a>
     </div>
   </div>
@@ -305,6 +289,7 @@
   </aside>
 
   <main>
+    <div class="filter-toolbar" aria-label="Фильтры материалов">
     <details class="topics" id="topics">
       <summary><span>Темы</span><span class="topics-selection" id="topicsSelection">Все темы</span></summary>
       <div class="topics-panel">
@@ -312,6 +297,26 @@
         <div id="catList" role="group" aria-label="Темы материалов"></div>
       </div>
     </details>
+      <div class="filter-actions">
+    <label class="filter-control">
+      <span>Период</span>
+      <select class="sel" id="period" aria-label="Период">
+        <option value="7">За неделю</option>
+        <option value="30">За месяц</option>
+        <option value="90" selected>За 3 месяца</option>
+        <option value="0">За всё время</option>
+      </select>
+    </label>
+    <label class="filter-control">
+      <span>Сортировка</span>
+      <select class="sel" id="sort" aria-label="Сортировка">
+        <option value="practice">Сначала практики</option>
+        <option value="date">Сначала свежие</option>
+      </select>
+    </label>
+    <button class="reset" id="reset">Сбросить фильтры</button>
+      </div>
+    </div>
     <div class="results-bar">
       <h2 id="resTitle">Все материалы</h2>
       <span id="updated"></span>
