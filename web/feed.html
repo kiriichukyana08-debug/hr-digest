@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,26 +33,7 @@
     --c-social: #EC4899;     --c-social-soft: #fce7f3;
     --c-corporate: #45A19F;  --c-corporate-soft: #d5eeed;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0b1016; --surface: #111a24; --surface-2: #1a2633; --text: #eef2f6;
-      --text-2: #b6c2cf; --text-3: #8a99a8; --border: #243243; --primary: #5cc0bd;
-      --primary-ink: #06201f; --primary-soft: #133433; --overlay: rgba(0,0,0,.65);
-      --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 16px 32px rgba(0,0,0,.5);
-      --c-labor_law-soft: #172a4a; --c-cnb-soft: #22311a; --c-recruiting-soft: #3a2616;
-      --c-hr_admin-soft: #233041; --c-hrtech-soft: #2a1f4a; --c-social-soft: #3d1830;
-      --c-corporate-soft: #133433;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0b1016; --surface: #111a24; --surface-2: #1a2633; --text: #eef2f6;
-    --text-2: #b6c2cf; --text-3: #8a99a8; --border: #243243; --primary: #5cc0bd;
-    --primary-ink: #06201f; --primary-soft: #133433; --overlay: rgba(0,0,0,.65);
-    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 16px 32px rgba(0,0,0,.5);
-    --c-labor_law-soft: #172a4a; --c-cnb-soft: #22311a; --c-recruiting-soft: #3a2616;
-    --c-hr_admin-soft: #233041; --c-hrtech-soft: #2a1f4a; --c-social-soft: #3d1830;
-    --c-corporate-soft: #133433;
-  }
+  :root { color-scheme: light; --header-height: 88px; }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -71,16 +52,21 @@
     position: sticky; top: 0; z-index: 20; background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 24px; }
-  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; min-height: 88px; padding: 12px 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 280px; }
   .brand-icon {
     width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center;
     background: var(--primary-soft); color: var(--primary);
   }
   .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-  .brand p { margin: 0; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
-  .pill { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); }
+  .brand p { margin: 0; max-width: 360px; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-meta { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .top-control { display: grid; gap: 4px; }
+  .top-control > span { font-size: 12px; font-weight: 700; color: var(--text-3); }
+  .top-control select.sel { width: auto; min-width: 158px; height: 40px; font-size: 14px; background: var(--surface); }
+  .top-meta .reset { width: auto; height: 40px; padding: 0 14px; font-size: 14px; }
+  .top-meta .export-btn { align-self: flex-end; height: 40px; }
+  button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
   .icon-btn {
     width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface); display: grid; place-items: center; cursor: pointer;
@@ -108,9 +94,9 @@
   .sum-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 
   /* Layout */
-  .layout { display: flex; align-items: flex-start; min-height: calc(100vh - 64px); }
+  .layout { display: flex; align-items: flex-start; min-height: calc(100vh - var(--header-height)); }
   aside.filters {
-    width: 288px; flex: none; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto;
+    width: 288px; flex: none; position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height)); overflow-y: auto;
     background: var(--surface); border-right: 1px solid var(--border); padding: 20px;
   }
   main { flex: 1; min-width: 0; padding: 24px 32px 48px; }
@@ -140,13 +126,17 @@
   .reset { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px; }
   .reset:hover { background: var(--surface-2); }
 
-  /* Chips row */
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px; scrollbar-width: thin; }
-  .chip {
-    flex: none; border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
-    padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-2);
-  }
-  .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  /* Topic dropdown */
+  .topics { position: relative; width: fit-content; max-width: 100%; margin-bottom: 20px; }
+  .topics > summary { display: flex; align-items: center; gap: 14px; min-height: 42px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; }
+  .topics > summary::-webkit-details-marker { display: none; }
+  .topics > summary::after { content: ''; width: 8px; height: 8px; margin: -4px 2px 0 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+  .topics[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+  .topics[open] > summary { border-color: var(--primary); }
+  .topics-selection { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-weight: 500; }
+  .topics-panel { position: absolute; z-index: 25; top: calc(100% + 8px); left: 0; width: 360px; max-width: calc(100vw - 32px); max-height: min(520px, 65vh); overflow-y: auto; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-lg); }
+  .topics-panel .opt { padding: 9px 8px; }
+  .topics-all { width: 100%; padding: 8px; margin-bottom: 6px; border: 0; border-bottom: 1px solid var(--border); background: transparent; text-align: left; color: var(--primary); font-weight: 700; cursor: pointer; }
   .results-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
   .results-bar h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
   .results-bar span { color: var(--text-3); font-size: 13px; }
@@ -215,7 +205,6 @@
   @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 860px) {
     .top-inner { padding: 0 16px; }
-    .top-meta .pill { display: none; }
     .brand-icon { display: none; }
     .brand h1 { white-space: nowrap; }
     aside.filters {
@@ -233,6 +222,15 @@
     .export-btn span { display: none; }
     .m-body { padding: 20px 18px 22px; }
     .modal h2 { font-size: 19px; }
+  }
+  @media (max-width: 600px) {
+    .top-inner { gap: 10px; padding: 10px 16px; }
+    .brand { flex-basis: 100%; }
+    .top-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; }
+    .top-control { min-width: 0; }
+    .top-control select.sel { width: 100%; min-width: 0; padding: 0 8px; font-size: 13px; }
+    .top-meta .reset { grid-column: 1 / -1; width: 100%; }
+    .topics-selection { max-width: 190px; }
   }
   .scrim { position: fixed; inset: 0; z-index: 35; background: var(--overlay); display: none; }
   .scrim.open { display: block; }
@@ -259,12 +257,24 @@
       </nav>
     </div>
     <div class="top-meta">
-      <span class="pill hide-sm" id="updated"></span>
-      <span class="pill" id="totalPill"></span>
+    <label class="top-control">
+      <span>Период</span>
+      <select class="sel" id="period" aria-label="Период">
+        <option value="7">За неделю</option>
+        <option value="30">За месяц</option>
+        <option value="90" selected>За 3 месяца</option>
+        <option value="0">За всё время</option>
+      </select>
+    </label>
+    <label class="top-control">
+      <span>Сортировка</span>
+      <select class="sel" id="sort" aria-label="Сортировка">
+        <option value="practice">Сначала практики</option>
+        <option value="date">Сначала свежие</option>
+      </select>
+    </label>
+    <button class="reset" id="reset">Сбросить фильтры</button>
       <a class="export-btn" id="exportBtn" href="/api/export" hidden title="Скачать один HTML-файл (лента + «Сбор» для просмотра) — например, чтобы отправить руководителю">⬇ <span>Скачать для отправки</span></a>
-      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Светлая / тёмная тема">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -280,10 +290,6 @@
       </div>
     </div>
     <div class="f-group">
-      <p class="f-title">Тема</p>
-      <div id="catList"></div>
-    </div>
-    <div class="f-group">
       <p class="f-title">Тип материала</p>
       <div id="kindList"></div>
     </div>
@@ -295,30 +301,20 @@
         <button data-v="world" aria-pressed="false" title="Все страны, кроме России">Мир</button>
       </div>
     </div>
-    <div class="f-group">
-      <p class="f-title">Период</p>
-      <select class="sel" id="period" aria-label="Период">
-        <option value="7">За неделю</option>
-        <option value="30">За месяц</option>
-        <option value="90" selected>За 3 месяца</option>
-        <option value="0">За всё время</option>
-      </select>
-    </div>
-    <div class="f-group">
-      <p class="f-title">Сортировка</p>
-      <select class="sel" id="sort" aria-label="Сортировка">
-        <option value="practice">Сначала практики</option>
-        <option value="date">Сначала свежие</option>
-      </select>
-    </div>
-    <button class="reset" id="reset">Сбросить фильтры</button>
+
   </aside>
 
   <main>
-    <div class="chips" id="chips" role="group" aria-label="Быстрый выбор темы"></div>
+    <details class="topics" id="topics">
+      <summary><span>Темы</span><span class="topics-selection" id="topicsSelection">Все темы</span></summary>
+      <div class="topics-panel">
+        <button class="topics-all" id="allTopics" type="button">Все темы</button>
+        <div id="catList" role="group" aria-label="Темы материалов"></div>
+      </div>
+    </details>
     <div class="results-bar">
       <h2 id="resTitle">Все материалы</h2>
-      <span id="resCount"></span>
+      <span id="updated"></span>
     </div>
     <section id="grid" class="grid" aria-live="polite"></section>
     <nav class="pager" id="pager" aria-label="Страницы"></nav>
@@ -443,7 +439,6 @@ function applyData(d) {
   if (d) {
     const dt = new Date(d.generated_at);
     $("updated").textContent = "Обновлено " + dt.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    $("totalPill").textContent = `${items.length} материалов · ${items.filter(i => i.region === "world").length} зарубежных · ${items.filter(i => i.region === "unknown").length} без подтверждённой страны`;
   }
 }
 const DEFAULT_COLOR = { labor_law: "#3B82F6", cnb: "#92C143", recruiting: "#F29957", hr_admin: "#64748b", hrtech: "#8B5CF6", social: "#EC4899", corporate: "#45A19F" };
@@ -495,20 +490,19 @@ function filtered() {
 
 /* ---------- Sidebar ---------- */
 function renderSidebar() {
-  const catCounts = {}, kindCounts = {};
-  items.forEach(it => {
-    if (basePass(it, "cat")) it.categories.forEach(c => catCounts[c] = (catCounts[c] || 0) + 1);
-    if (basePass(it, "kind")) kindCounts[it.kind] = (kindCounts[it.kind] || 0) + 1;
-  });
-  $("catList").innerHTML = Object.keys(CATS).map(c => `
-    <label class="opt"><input type="checkbox" data-cat="${c}" ${state.cats.has(c) ? "checked" : ""}>
-      <span class="dot" style="background:${color(c)}"></span>
-      <span class="lbl">${esc(CATS[c])}</span><span class="cnt">${catCounts[c] || 0}</span></label>`).join("");
+  const cats = Object.keys(CATS);
+  if ($("catList").dataset.categories !== cats.join(",")) {
+    $("catList").innerHTML = cats.map(c => `
+      <label class="opt"><input type="checkbox" data-cat="${c}">
+        <span class="dot" style="background:${color(c)}"></span>
+        <span class="lbl">${esc(CATS[c])}</span></label>`).join("");
+    $("catList").dataset.categories = cats.join(",");
+  }
+  $$("#catList input").forEach(input => { input.checked = state.cats.has(input.dataset.cat); });
+  $("topicsSelection").textContent = state.cats.size === 1 ? CATS[[...state.cats][0]] : state.cats.size ? "Несколько тем" : "Все темы";
   $("kindList").innerHTML = Object.keys(KIND).map(k => `
     <label class="opt"><input type="checkbox" data-kind="${k}" ${state.kinds.has(k) ? "checked" : ""}>
-      <span class="lbl">${KIND[k].label}</span><span class="cnt">${kindCounts[k] || 0}</span></label>`).join("");
-  $("chips").innerHTML = `<button class="chip" data-chip="" aria-pressed="${state.cats.size === 0}">Все темы</button>` +
-    Object.keys(CATS).map(c => `<button class="chip" data-chip="${c}" aria-pressed="${state.cats.size === 1 && state.cats.has(c)}">${icon(c)} ${esc(CATS[c])}</button>`).join("");
+      <span class="lbl">${KIND[k].label}</span></label>`).join("");
   document.querySelectorAll("#geoSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.geo));
 }
 
@@ -544,7 +538,6 @@ function render() {
   const slice = current.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
 
   $("resTitle").textContent = state.cats.size === 1 ? CATS[[...state.cats][0]] : (state.cats.size ? "Выбранные темы" : "Все материалы");
-  $("resCount").textContent = `${current.length} ${plural(current.length, ["материал", "материала", "материалов"])}`;
 
   $("grid").innerHTML = slice.length ? slice.map(cardHtml).join("") :
     `<div class="empty" style="grid-column:1/-1"><h3>Материалы не найдены</h3><p>Попробуйте изменить фильтры, период или поисковый запрос.</p></div>`;
@@ -651,20 +644,23 @@ async function moderate(id, body) {
 /* ---------- Events ---------- */
 let qTimer;
 $("q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); state.page = 1; render(); }, 250); });
-$("filters").addEventListener("change", e => {
+$("catList").addEventListener("change", e => {
   const t = e.target;
-  if (t.dataset.cat) { t.checked ? state.cats.add(t.dataset.cat) : state.cats.delete(t.dataset.cat); }
-  else if (t.dataset.kind) { t.checked ? state.kinds.add(t.dataset.kind) : state.kinds.delete(t.dataset.kind); }
-  else if (t.id === "period") state.period = +t.value;
-  else if (t.id === "sort") state.sort = t.value;
-  else return;
+  if (!t.dataset.cat) return;
+  t.checked ? state.cats.add(t.dataset.cat) : state.cats.delete(t.dataset.cat);
   state.page = 1; render();
 });
-$("geoSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.geo = b.dataset.v; state.page = 1; render(); });
-$("chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-chip]"); if (!b) return;
-  state.cats = b.dataset.chip ? new Set([b.dataset.chip]) : new Set(); state.page = 1; render();
+$("filters").addEventListener("change", e => {
+  const t = e.target;
+  if (!t.dataset.kind) return;
+  t.checked ? state.kinds.add(t.dataset.kind) : state.kinds.delete(t.dataset.kind);
+  state.page = 1; render();
 });
+$("period").addEventListener("change", e => { state.period = +e.target.value; state.page = 1; render(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; state.page = 1; render(); });
+$("geoSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.geo = b.dataset.v; state.page = 1; render(); });
+$("allTopics").addEventListener("click", () => { state.cats.clear(); state.page = 1; render(); });
+document.addEventListener("click", e => { if (!$("topics").contains(e.target)) $("topics").open = false; });
 $("reset").addEventListener("click", () => {
   Object.assign(state, { q: "", cats: new Set(), kinds: new Set(), geo: "all", period: 90, sort: "practice", page: 1 });
   $("q").value = ""; $("period").value = "90"; $("sort").value = "practice"; render();
@@ -678,7 +674,7 @@ $("pager").addEventListener("change", e => { if (e.target.id === "pageSize") { s
 $("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeModal(); });
 $("mClose").addEventListener("click", closeModal);
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if ($("overlay").classList.contains("open")) closeModal(); else toggleFilters(false); }
+  if (e.key === "Escape") { if ($("overlay").classList.contains("open")) closeModal(); else if ($("topics").open) { $("topics").open = false; $("topics").querySelector("summary").focus(); } else toggleFilters(false); }
   if (e.key === "Tab" && $("overlay").classList.contains("open")) {
     const f = [...$("modal").querySelectorAll("a[href],button")];
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -688,13 +684,10 @@ document.addEventListener("keydown", e => {
 function toggleFilters(open) { $("filters").classList.toggle("open", open); $("scrim").classList.toggle("open", open); }
 $("filtersToggle").addEventListener("click", () => toggleFilters(!$("filters").classList.contains("open")));
 $("scrim").addEventListener("click", () => toggleFilters(false));
-$("themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("hrd-theme", root.dataset.theme); } catch (_) {}
-});
-try { const t = localStorage.getItem("hrd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+const updateHeaderHeight = () => document.documentElement.style.setProperty("--header-height", `${document.querySelector("header.top").offsetHeight}px`);
+if (window.ResizeObserver) new ResizeObserver(updateHeaderHeight).observe(document.querySelector("header.top"));
+window.addEventListener("resize", updateHeaderHeight);
+updateHeaderHeight();
 
 /* ---------- Init ---------- */
 if (DATA) {
