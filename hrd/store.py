@@ -225,7 +225,7 @@ class Store:
         """Изменения схемы после первой версии."""
         cols = {r[1] for r in c.execute("PRAGMA table_info(articles)")}
         for col, typ in (("title_ru", "TEXT"), ("summary_ru", "TEXT"), ("lead", "TEXT"),
-                         ("summary_manual", "INTEGER NOT NULL DEFAULT 0")):
+                         ("summary_manual", "INTEGER NOT NULL DEFAULT 0"), ("published_precision", "TEXT")):
             if col not in cols:
                 c.execute(f"ALTER TABLE articles ADD COLUMN {col} {typ}")
         c.execute("UPDATE articles SET lead=summary WHERE lead IS NULL")

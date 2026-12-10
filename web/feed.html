@@ -60,7 +60,8 @@
   }
   .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
   .brand p { margin: 0; max-width: 360px; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .top-meta { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .top-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+  .updated { font-size: 12px; color: var(--text-3); white-space: nowrap; }
   .filter-toolbar { display: flex; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
   .filter-actions { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
   .filter-control { display: grid; gap: 4px; }
@@ -164,8 +165,11 @@
   .badge.round { border-radius: 999px; }
   .c-title { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .c-desc { font-size: 14px; color: var(--text-2); margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .c-meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--border); }
-  .c-meta .more { color: var(--primary); font-weight: 700; }
+  .c-meta { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--border); }
+  .c-dates { display: grid; gap: 4px; min-width: 0; line-height: 1.6; }
+  .c-dates b, .m-date b { font-weight: 600; }
+  .m-date .c-dates { gap: 6px; }
+  .c-meta .more { color: var(--primary); font-weight: 700; margin-left: auto; white-space: nowrap; }
 
   .empty { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 24px; text-align: center; color: var(--text-2); }
   .empty h3 { margin: 0 0 6px; color: var(--text); }
@@ -258,6 +262,7 @@
       </nav>
     </div>
     <div class="top-meta">
+      <span class="updated" id="updated" title="Время последнего обновления дайджеста, по Москве"></span>
       <a class="export-btn" id="exportBtn" href="/api/export" hidden title="Скачать один HTML-файл (лента + «Сбор» для просмотра) — например, чтобы отправить руководителю">⬇ <span>Скачать для отправки</span></a>
     </div>
   </div>
@@ -319,7 +324,6 @@
     </div>
     <div class="results-bar">
       <h2 id="resTitle">Все материалы</h2>
-      <span id="updated"></span>
     </div>
     <section id="grid" class="grid" aria-live="polite"></section>
     <nav class="pager" id="pager" aria-label="Страницы"></nav>
@@ -443,7 +447,7 @@ function applyData(d) {
   items.forEach(it => { if (!Array.isArray(it.categories) || !it.categories.length) it.categories = [it.category]; if (!KIND[it.kind]) it.kind = "news"; });
   if (d) {
     const dt = new Date(d.generated_at);
-    $("updated").textContent = "Обновлено " + dt.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    $("updated").textContent = "Обновлено " + dt.toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" }) + " МСК";
   }
 }
 const DEFAULT_COLOR = { labor_law: "#3B82F6", cnb: "#92C143", recruiting: "#F29957", hr_admin: "#64748b", hrtech: "#8B5CF6", social: "#EC4899", corporate: "#45A19F" };
@@ -463,10 +467,28 @@ function timeAgo(iso) {
   if (diff < 86400) return `${Math.floor(diff / 3600)} ч назад`;
   const days = Math.floor(diff / 86400);
   if (days === 1) return "Вчера";
-  if (days < 7) return `${days} дн. назад`;
-  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined });
+  return `${days} дн. назад`;
 }
-const fullDate = (iso) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+function formatDateTime(iso) {
+  const d = new Date(iso);
+  if (!iso || !Number.isFinite(d.getTime())) return "время не сохранено";
+  return d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" }) + " МСК";
+}
+function publicationDate(it) {
+  if (it.published_precision === "unknown" || !it.published || !Number.isFinite(new Date(it.published).getTime())) return "источник не указал";
+  // Old archive rows have no precision flag: never invent a time for a date stored at midnight.
+  const dateOnly = it.published_precision === "date" || (!it.published_precision && /T00:00:00(?:[.+Z-]|$)/.test(it.published));
+  if (dateOnly) {
+    const calendar = new Date(it.published.slice(0, 10) + "T00:00:00Z");
+    return calendar.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) + " · время не указано";
+  }
+  return formatDateTime(it.published);
+}
+function articleDates(it) {
+  const added = formatDateTime(it.first_seen);
+  const elapsed = it.first_seen && Number.isFinite(new Date(it.first_seen).getTime()) ? ` · ${timeAgo(it.first_seen)}` : "";
+  return `<span class="c-dates"><span title="Дата публикации по данным ленты источника; время — по Москве"><b>Опубликовано:</b> ${esc(publicationDate(it))}</span><span><b>Добавлено:</b> ${esc(added + elapsed)}</span></span>`;
+}
 
 function catBadge(c) {
   return `<span class="badge round" style="background:color-mix(in srgb, ${color(c)} 16%, transparent);color:${color(c)}">${esc(CATS[c] || c)}</span>`;
@@ -529,7 +551,7 @@ function cardHtml(it, idx) {
       </div>
       <h3 class="c-title" ${it.title_ru ? `title="${esc(it.title)}"` : ""}>${esc(it.title_ru || it.title)}</h3>
       <p class="c-desc">${esc(it.summary_ru || it.summary)}</p>
-      <div class="c-meta"><span>${timeAgo(it.published)}</span><span class="more">Подробнее →</span></div>
+      <div class="c-meta">${articleDates(it)}<span class="more">Подробнее →</span></div>
     </div>
   </button>`;
 }
@@ -582,7 +604,7 @@ function openModal(id) {
     $$("#langSeg button").forEach(b => b.onclick = () => showLang(b.dataset.l));
   }
   showLang("ru");
-  $("mDate").textContent = fullDate(it.published);
+  $("mDate").innerHTML = articleDates(it);
   const src = $("mSrc");
   src.href = safeUrl(it.url);
   src.textContent = `${it.source}${it.domain && !it.source.toLowerCase().includes(it.domain.split(".")[0]) ? " — " + it.domain : ""}`;

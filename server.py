@@ -212,7 +212,7 @@ def feed_payload() -> dict:
     lab = STORE.get_setting("labeling")
     min_rel = int(lab.get("min_relevance_feed", 10))
     rows = STORE.q("SELECT id,url,title,summary,title_ru,summary_ru,source,domain,lang,region,category,categories,kind,"
-                   "relevance,published,image,manual FROM articles WHERE hidden=0 AND (relevance>=? OR manual=1) "
+                   "relevance,published,published_precision,first_seen,image,manual FROM articles WHERE hidden=0 AND (relevance>=? OR manual=1) "
                    "ORDER BY published DESC LIMIT 3000", (min_rel,))
     last = STORE.one("SELECT MAX(finished_at) AS t FROM jobs WHERE status='completed' AND kind='collect'")
     return {

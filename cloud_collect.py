@@ -49,7 +49,7 @@ def bootstrap(store, public_dir):
     rows = []
     for it in feed['items']:
         rows.append({**it, 'canonical':engine.canonical_url(it['url']),
-                     'norm_title':engine.norm_title(it['title']), 'first_seen':ts,
+                     'norm_title':engine.norm_title(it['title']), 'first_seen':it.get('first_seen') or ts,
                      'last_seen':ts, 'label_version':store.get_setting('labeling').get('version',1),
                      'scores':{}, 'matched':{}})
     import_rows(store, 'articles', rows)

@@ -228,8 +228,12 @@ def parse_feed(xml_text: str) -> list[dict]:
                 d.setdefault("description", text)
             elif name in ("encoded", "content") and text:
                 d["content"] = text
-            elif name in ("pubdate", "published", "updated", "date"):
-                d.setdefault("date", text)
+            elif name in ("pubdate", "published", "date"):
+                if not d.get("date") or d.get("date_kind") == "updated":
+                    d["date"], d["date_kind"] = text, "published"
+            elif name == "updated":
+                if not d.get("date"):
+                    d["date"], d["date_kind"] = text, "updated"
             elif name == "category":
                 d["categories"].append(text or ch.get("term", ""))
             elif name in ("thumbnail", "image") and (ch.get("url") or text):
@@ -250,10 +254,12 @@ def parse_feed_regex(xml_text: str) -> list[dict]:
                 return ""
             return re.sub(r"(?s)^<!\[CDATA\[(.*)\]\]>$", r"\1", m.group(1).strip()).strip()
         link = grab("link") or (re.search(r'<link[^>]+href="([^"]+)"', block) or [None, ""])[1]
+        published = grab("pubDate") or grab("published") or grab("dc:date")
         items.append({"title": html.unescape(grab("title")), "link": html.unescape(link),
                       "description": grab("description") or grab("summary"),
                       "content": grab("content:encoded"),
-                      "date": grab("pubDate") or grab("published") or grab("updated") or grab("dc:date"),
+                      "date": published or grab("updated"),
+                      "date_kind": "published" if published else "updated",
                       "categories": []})
     return [i for i in items if i["title"] and i["link"]]
 
@@ -671,6 +677,9 @@ class JobRunner:
                 if ex:
                     dup_reason = "уже есть в базе"
                     st.x("UPDATE articles SET last_seen=? WHERE id=?", (now_iso(), ex["id"]))
+                    if it.get("published_precision") in ("date", "datetime"):
+                        st.x("UPDATE articles SET published=?,published_precision=? WHERE id=?",
+                             (it["published"], it["published_precision"], ex["id"]))
             seen_c.add(c)
             seen_t.add(t)
             if dup_reason:
@@ -748,13 +757,13 @@ class JobRunner:
             it["kind"] = kind
             aid = article_id(it["url"])
             st.x("INSERT OR IGNORE INTO articles(id,canonical,norm_title,url,title,summary,lead,source,domain,lang,region,"
-                 "category,categories,kind,relevance,scores,matched,published,image,first_seen,last_seen,job_id,label_version) "
-                 "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 "category,categories,kind,relevance,scores,matched,published,image,first_seen,last_seen,job_id,label_version,published_precision) "
+                 "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                  (aid, it["_canonical"], norm_title(it["title"])[:90], it["url"], it["title"], it["summary"], lead,
                   it["source"], it["domain"], it["lang"], it["region"], it["category"],
                   json.dumps(it["categories"], ensure_ascii=False), kind, it["relevance"],
                   json.dumps(it["scores"], ensure_ascii=False), json.dumps(it["matched"], ensure_ascii=False),
-                  it["published"], it.get("image") or "", ts, ts, self.jid, clf.version))
+                  it["published"], it.get("image") or "", ts, ts, self.jid, clf.version, it["published_precision"]))
             self.funnel["saved"] += 1
             self.src_stat(it["source_key"])["saved"] += 1
             self.decision(it, "saved", "", aid)
@@ -785,16 +794,21 @@ class JobRunner:
         desc = clean_text(raw.get("description"))
         content = clean_text(raw.get("content"))
         body = content if content and len(desc) < 120 else (desc or content)
-        published = parse_date(raw.get("date")) or now
+        source_date = parse_date(raw.get("date"))
+        published = source_date or now
+        precision = ("datetime" if re.search(r"\d{1,2}:\d{2}", raw.get("date") or "") else "date") if source_date else "unknown"
+        if raw.get("date_kind") == "updated":
+            precision = "unknown"
         if published > now + timedelta(days=2):
             published = now
+            precision = "unknown"
         lang = "ru" if is_cyrillic(title) else "en"
         name = raw.get("source_name") or src["name"] if src["type"] == "search" else src["name"]
         return {
             "title": title, "url": url, "_canonical": canonical_url(url), "_body": body,
             "source": name, "source_key": src["name"], "domain": domain_of(url),
             "lang": lang, "region": "ru" if lang == "ru" else "world",
-            "published": published.isoformat(), "_published_dt": published,
+            "published": published.isoformat(), "published_precision": precision, "_published_dt": published,
             "image": raw.get("image") or "",
             "_blocks_preset": raw.get("blocks"),  # Telegram: текст поста уже есть, страницу качать не нужно
         }
